@@ -1,0 +1,28 @@
+# Python environment and caches
+.venv/
+__pycache__/
+*.pyc
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+
+# LaTeX / temporary build files
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.toc
+
+# 🚨 IGNORE ALL DATA (important)
+ds004010/data/
+
+# Extra safety (just in case)
+*.set
+*.fdt
+*.edf
+
+# Optional outputs
+ds004010/data/matlab_results/
+ds004010/data/python_results/

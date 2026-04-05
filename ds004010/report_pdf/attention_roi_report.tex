@@ -1,0 +1,433 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{float}
+\usepackage{longtable}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{setspace}
+\usepackage{caption}
+\usepackage{titlesec}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  urlcolor=blue
+}
+
+\setstretch{1.12}
+\setlength{\parskip}{0.6em}
+\setlength{\parindent}{0pt}
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{0.5em}{}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+{\Large ROI × Attention Interaction Analysis of Residualized EEG Spectral Exponent (MAVIS)\par}
+\vspace{1.2cm}
+{\large Focused reproduction of the ROI x Attention interaction on residualized EEG spectral exponent\par}
+\vspace{2cm}
+{\large Rahat Bhatia\par}
+{\normalsize M.S. Computer Science and Engineering, UC San Diego\par}
+\vfill
+
+\vspace{0.6cm}
+{\normalsize Date: April 4, 2026\par}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+\section{Executive Summary}
+
+This report documents a focused reproduction effort for Figure 3B of Waschke et al. (2021) using the MAVIS dataset (\texttt{ds004010}). The target analysis is the \textbf{ROI x Attention} interaction on the \textbf{residualized EEG spectral exponent}, where ROI contrasts a central cluster against an occipital cluster and Attention contrasts auditory against visual attention.
+
+The paper reports the full-sample effect as:
+
+\begin{quote}
+\textbf{ROI x Attention:} $F(1,92) = 12.91$, $p = 0.0005$
+\end{quote}
+
+In the present work, a local 3-subject subset was used:
+
+\begin{itemize}
+\item \texttt{sub-1}
+\item \texttt{sub-3}
+\item \texttt{sub-5}
+\end{itemize}
+
+The main outcomes of this project are:
+
+\begin{itemize}
+\item A compact MATLAB implementation of the Figure 3B logic
+\item A fully native pure Python recreation of the same pipeline
+\item Numerical agreement between MATLAB and Python to floating-point precision
+\item A same-format pilot subset statistic:
+\item \textbf{ROI x Attention:} $F(1,2) = 1.11$, $p = 0.402$
+\end{itemize}
+
+This is not a full replication of the published result, because the current analysis uses only 3 subjects and a simplified residualization model. It is, however, a strong proof that the Figure 3B logic has been isolated, implemented in MATLAB, and ported successfully to pure Python.
+
+\section{What The Paper Does}
+
+The paper's Figure 3B analysis can be summarized in the following steps:
+
+\begin{enumerate}
+\item Estimate single-trial EEG spectral exponents at the electrode level
+\item Residualize those exponents for nuisance variables
+\item Average residuals by attention condition
+\item Collapse electrodes into two ROIs
+\item Test the ROI x Attention interaction
+\end{enumerate}
+
+The paper explicitly states that EEG spectral exponents were residualized for:
+
+\begin{itemize}
+\item auditory stimulus exponent
+\item visual stimulus exponent
+\item alpha power
+\item trial number
+\end{itemize}
+
+The ROIs used for Figure 3B are:
+
+\begin{itemize}
+\item Central ROI: \texttt{FC1, FC2, Fz, C1, C2, Cz}
+\item Occipital ROI: \texttt{PO3, PO4, POz, O1, O2, Oz}
+\end{itemize}
+
+The paper then evaluates the resulting values with a repeated-measures model and reports the key ROI x Attention interaction.
+
+\section{What We Recreated}
+
+To keep the reproduction focused and auditable, the Figure 3B logic was implemented in a compact form.
+
+The recreated workflow is:
+
+\begin{enumerate}
+\item Read each subject's \texttt{.set} file directly
+\item Read attention-block labels from the BIDS \texttt{events.tsv}
+\item Identify auditory and visual attention blocks
+\item Use the paper's central and occipital ROI definitions
+\item Extract the 0.6 to 3.2 s post-block window
+\item Compute ROI-averaged spectral slope and alpha power per block
+\item Residualize spectral slope using alpha power and trial number
+\item Average residuals into the four Figure 3B cells
+\item Summarize the ROI x Attention pattern
+\end{enumerate}
+
+This is a compact reproduction of the Figure 3B logic, not a full end-to-end recreation of the entire paper pipeline.
+
+\section{MATLAB Implementation}
+
+The main MATLAB files are:
+
+\begin{itemize}
+\item \texttt{figure3b\_subject\_summary.m}
+\item \texttt{run\_figure3b\_subset.m}
+\item \texttt{single\_subject\_figure3b\_sub1.m}
+\end{itemize}
+
+The MATLAB implementation:
+
+\begin{itemize}
+\item loads \texttt{.set} files directly as MAT-style data
+\item parses BIDS events from \texttt{events.tsv}
+\item computes ROI-level spectral slope and alpha power per epoch
+\item residualizes slope using a linear model
+\item writes per-subject and subset-level outputs
+\item computes a pilot same-format interaction statistic
+\end{itemize}
+
+MATLAB results are stored in:
+
+\begin{quote}
+\texttt{data/matlab\_results}
+\end{quote}
+
+\section{Pure Python Implementation}
+
+The main Python files are:
+
+\begin{itemize}
+\item \texttt{python\_code/run\_figure3b\_subset.py}
+\item \texttt{python\_code/requirements.txt}
+\end{itemize}
+
+The local Python environment is:
+
+\begin{quote}
+\texttt{.venv}
+\end{quote}
+
+The pure Python implementation uses:
+
+\begin{itemize}
+\item \texttt{numpy}
+\item \texttt{scipy}
+\item \texttt{pandas}
+\item \texttt{matplotlib}
+\end{itemize}
+
+The Python version reproduces the same analysis steps natively:
+
+\begin{itemize}
+\item \texttt{scipy.io.loadmat} for \texttt{.set} loading
+\item \texttt{pandas} for events and tables
+\item \texttt{numpy.linalg.lstsq} for residualization
+\item a native Welch-style PSD implementation
+\item \texttt{matplotlib} for figures
+\end{itemize}
+
+Python results are stored in:
+
+\begin{quote}
+\texttt{data/python\_results}
+\end{quote}
+
+\section{MATLAB and Python Agreement}
+
+The MATLAB and Python implementations match to floating-point precision.
+
+\subsection{Subset Summary Agreement}
+
+\begin{center}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.8in}rr}
+\toprule
+Metric & MATLAB & Python \\
+\midrule
+MeanCentralAuditory & 0.0182797270997913 & 0.018279727099791376 \\
+MeanCentralVisual & -0.0182797270997914 & -0.018279727099791084 \\
+MeanOccipitalAuditory & -0.0108865245674062 & -0.010886524567405402 \\
+MeanOccipitalVisual & 0.0108865245674063 & 0.010886524567407081 \\
+MeanCentralDelta & -0.0365594541995827 & -0.03655945419958246 \\
+MeanOccipitalDelta & 0.0217730491348125 & 0.021773049134812483 \\
+MeanInteractionContrast & 0.0583325033343952 & 0.058332503334394936 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Pilot Same-Format Statistic Agreement}
+
+\begin{center}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.8in}rr}
+\toprule
+Metric & MATLAB & Python \\
+\midrule
+SubjectsUsed & 3 & 3 \\
+DF1 & 1 & 1 \\
+DF2 & 2 & 2 \\
+MeanInteractionContrast & 0.0583325033343952 & 0.058332503334394936 \\
+TValue & 1.05551928927463 & 1.055519289274629 \\
+FValue & 1.11412097003083 & 1.114120970030818 \\
+PValue & 0.401866075895801 & 0.4018660758958023 \\
+PartialEtaSquared & 0.357764191164288 & 0.35776419116428615 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+This close agreement is strong evidence that the Python implementation faithfully reproduces the MATLAB logic.
+
+\section{Results}
+
+\subsection{Per-Subject Pure Python Results}
+
+\begin{center}
+\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+Subject & CentAud & CentVis & OccAud & OccVis & CentDelta & OccDelta & Interact \\
+\midrule
+sub-1 & 0.0364054 & -0.0364054 & 0.0137307 & -0.0137307 & -0.0728108 & -0.0274613 & 0.0453495 \\
+sub-3 & -0.0522593 & 0.0522593 & -0.0371424 & 0.0371424 & 0.1045186 & 0.0742848 & -0.0302338 \\
+sub-5 & 0.0706931 & -0.0706931 & -0.0092479 & 0.0092479 & -0.1413862 & 0.0184957 & 0.1598819 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Subset Group Summary}
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Metric & Value \\
+\midrule
+MeanCentralAuditory & 0.0182797271 \\
+MeanCentralVisual & -0.0182797271 \\
+MeanOccipitalAuditory & -0.0108865246 \\
+MeanOccipitalVisual & 0.0108865246 \\
+MeanCentralDelta & -0.0365594542 \\
+MeanOccipitalDelta & 0.0217730491 \\
+MeanInteractionContrast & 0.0583325033 \\
+SubjectsUsed & 3 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Pilot Same-Format Interaction Statistic}
+
+To produce a same-format pilot statistic analogous to the paper's ROI x Attention result, the subject-wise difference-of-differences was tested:
+
+\begin{quote}
+\texttt{(OccipitalVisual - OccipitalAuditory) - (CentralVisual - CentralAuditory)}
+\end{quote}
+
+For the 3-subject subset, both MATLAB and Python gave the same result:
+
+\begin{center}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Effect & N & DF1 & DF2 & MeanInt & t & F & p & $\eta_p^2$ \\
+\midrule
+ROI x Attention & 3 & 1 & 2 & 0.0583325 & 1.0555 & 1.1141 & 0.4019 & 0.3578 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+So the subset pilot result can be reported in the same style as the paper as:
+
+\begin{quote}
+\textbf{ROI x Attention:} $F(1,2) = 1.11$, $p = 0.402$
+\end{quote}
+
+\section{Figures}
+
+\subsection{Python Group Summary}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{python_results/subset_attention_roi_group_plot.png}
+\caption{Pure Python subset Figure 3B-style summary for \texttt{sub-1}, \texttt{sub-3}, and \texttt{sub-5}.}
+\end{figure}
+
+\subsection{MATLAB and Python Group Plots}
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\includegraphics[width=\textwidth]{matlab_results/subset_attention_roi_group_plot.png}
+\caption*{MATLAB subset plot}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\includegraphics[width=\textwidth]{python_results/subset_attention_roi_group_plot.png}
+\caption*{Pure Python subset plot}
+\end{minipage}
+\caption{Side-by-side comparison of the MATLAB and pure Python group figures.}
+\end{figure}
+
+\subsection{Per-Subject Pure Python Figures}
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.32\textwidth}
+\centering
+\includegraphics[width=\textwidth]{python_results/sub-1_attention_roi_plot.png}
+\caption*{sub-1}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.32\textwidth}
+\centering
+\includegraphics[width=\textwidth]{python_results/sub-3_attention_roi_plot.png}
+\caption*{sub-3}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.32\textwidth}
+\centering
+\includegraphics[width=\textwidth]{python_results/sub-5_attention_roi_plot.png}
+\caption*{sub-5}
+\end{minipage}
+\caption{Per-subject Figure 3B-style plots from the pure Python implementation.}
+\end{figure}
+
+
+\section{Interpretation}
+
+At the descriptive level, the 3-subject subset shows a crossover-like ROI x Attention pattern in the aggregate summary. However, the subject-level interaction contrasts are not fully consistent:
+
+\begin{itemize}
+\item \texttt{sub-1}: positive interaction contrast
+\item \texttt{sub-3}: negative interaction contrast
+\item \texttt{sub-5}: positive interaction contrast
+\end{itemize}
+
+At the inferential pilot level, the effect is not significant:
+
+\begin{itemize}
+\item $F(1,2) = 1.11$
+\item $p = 0.402$
+\end{itemize}
+
+This is not surprising given the very small subset size and subject-level heterogeneity.
+
+\section{What Matches The Paper Well}
+
+\begin{itemize}
+\item The analysis is focused specifically on Figure 3B
+\item The same central and occipital ROIs were used
+\item The same auditory versus visual attention contrast was used
+\item The same residualized spectral-exponent framing was used
+\item The workflow now exists in both MATLAB and pure Python
+\item The MATLAB and Python results match numerically
+\end{itemize}
+
+\section{What Still Differs From The Paper}
+
+\subsection{Subset size}
+
+The paper's reported $F(1,92)$ comes from the full participant sample. The current work uses only 3 subjects.
+
+\subsection{Residualization model}
+
+The paper residualizes for:
+
+\begin{itemize}
+\item auditory stimulus exponent
+\item visual stimulus exponent
+\item alpha power
+\item trial number
+\end{itemize}
+
+The compact implementations here residualize for:
+
+\begin{itemize}
+\item alpha power
+\item trial number
+\end{itemize}
+
+\subsection{Spectral estimation}
+
+The paper uses a spectral parameterization method for EEG spectral exponent estimation. The current implementations use a compact log-log slope proxy over Welch PSD estimates.
+
+\subsection{Final model}
+
+The paper's published statistic comes from a full repeated-measures model over the full cohort. The present report includes a valid same-format pilot statistic for the available subset, but it is not the published analysis.
+
+\section{Conclusion}
+
+This project does not yet reproduce the paper's published Figure 3B statistic:
+
+\begin{quote}
+$F(1,92) = 12.91$, $p = 0.0005$
+\end{quote}
+
+What it does show clearly is:
+
+\begin{itemize}
+\item the Figure 3B logic has been isolated and understood
+\item it has been recreated in compact MATLAB code
+\item it has been recreated again in pure Python
+\item MATLAB and Python agree numerically
+\item a same-format pilot subset result has been produced:
+\item \textbf{ROI x Attention:} $F(1,2) = 1.11$, $p = 0.402$
+\end{itemize}
+
+This is a strong progress point for demonstrating understanding of the paper logic and successful MATLAB-to-Python porting, while keeping the remaining gap to full replication explicit and honest.
+
+\end{document}
