@@ -1,0 +1,5 @@
+ROI,Attention,MeanResidualExponent,EpochCount
+Central,Auditory,0.07069309326686653,6
+Central,Visual,-0.07069309326686557,6
+Occipital,Auditory,-0.009247857213890579,6
+Occipital,Visual,0.009247857213892097,6

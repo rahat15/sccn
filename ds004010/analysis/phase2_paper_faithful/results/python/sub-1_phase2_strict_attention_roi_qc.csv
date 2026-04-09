@@ -1,0 +1,2 @@
+Subject,ChannelsUsedForICAAndCSD,TrialsParsed,TrialsRejectedEarlyTarget,TrialsRejectedBadEpoch,TrialsUsed,AuditoryTrialsUsed,VisualTrialsUsed,MeanFitR2,SubjectIncluded,ExclusionReason,ICAComponentsComputed,ICAComponentsRemoved,ICARemovedLabels
+sub-1,32,432,0,102,330,172,158,0.8078795128155268,True,,20,4,"eye blink,eye blink,muscle artifact,muscle artifact"

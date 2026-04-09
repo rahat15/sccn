@@ -1,0 +1,24 @@
+{
+  "implementation": "python_strict_phase2",
+  "dataset_dir": "C:\\Users\\rahat\\OneDrive\\Desktop\\sccn\\ds004010\\data",
+  "subjects_requested": [
+    "sub-1",
+    "sub-3",
+    "sub-5"
+  ],
+  "subjects_included": [
+    "sub-1",
+    "sub-5"
+  ],
+  "subjects_excluded": [
+    {
+      "Subject": "sub-3",
+      "ExclusionReason": "No epochs survived automated early-target and bad-epoch rejection."
+    }
+  ],
+  "notes": [
+    "Implements the items that can be supported directly from the current dataset.",
+    "Does not include auditory and visual stimulus exponent covariates.",
+    "Uses standard_1020 montage reconstruction for the labeled channels present in the export."
+  ]
+}

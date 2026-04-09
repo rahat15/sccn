@@ -1,0 +1,69 @@
+{
+  "implementation": "pure_python",
+  "subjects_requested": [
+    "sub-1",
+    "sub-3",
+    "sub-5"
+  ],
+  "subject_results_csv": "C:\\Users\\rahat\\OneDrive\\Desktop\\sccn\\ds004010\\data\\python_results\\subset_attention_roi_subject_results.csv",
+  "group_summary_csv": "C:\\Users\\rahat\\OneDrive\\Desktop\\sccn\\ds004010\\data\\python_results\\subset_attention_roi_group_summary.csv",
+  "group_plot_png": "C:\\Users\\rahat\\OneDrive\\Desktop\\sccn\\ds004010\\data\\python_results\\subset_attention_roi_group_plot.png",
+  "pilot_anova_csv": "C:\\Users\\rahat\\OneDrive\\Desktop\\sccn\\ds004010\\data\\python_results\\subset_attention_roi_pilot_anova.csv",
+  "subject_rows": [
+    {
+      "Subject": "sub-1",
+      "CentralAuditory": 0.0364053896663459,
+      "CentralVisual": -0.0364053896663464,
+      "OccipitalAuditory": 0.0137306637640309,
+      "OccipitalVisual": -0.0137306637640277,
+      "CentralDelta": -0.0728107793326923,
+      "OccipitalDelta": -0.0274613275280587,
+      "InteractionContrast": 0.0453494518046335
+    },
+    {
+      "Subject": "sub-3",
+      "CentralAuditory": -0.0522593016338382,
+      "CentralVisual": 0.0522593016338387,
+      "OccipitalAuditory": -0.0371423802523566,
+      "OccipitalVisual": 0.0371423802523569,
+      "CentralDelta": 0.104518603267677,
+      "OccipitalDelta": 0.0742847605047135,
+      "InteractionContrast": -0.0302338427629634
+    },
+    {
+      "Subject": "sub-5",
+      "CentralAuditory": 0.0706930932668665,
+      "CentralVisual": -0.0706930932668655,
+      "OccipitalAuditory": -0.0092478572138905,
+      "OccipitalVisual": 0.009247857213892,
+      "CentralDelta": -0.141386186533732,
+      "OccipitalDelta": 0.0184957144277826,
+      "InteractionContrast": 0.1598819009615147
+    }
+  ],
+  "group_rows": [
+    {
+      "MeanCentralAuditory": 0.0182797270997913,
+      "MeanCentralVisual": -0.018279727099791,
+      "MeanOccipitalAuditory": -0.0108865245674054,
+      "MeanOccipitalVisual": 0.010886524567407,
+      "MeanCentralDelta": -0.0365594541995824,
+      "MeanOccipitalDelta": 0.0217730491348124,
+      "MeanInteractionContrast": 0.0583325033343949,
+      "SubjectsUsed": 3
+    }
+  ],
+  "pilot_anova_rows": [
+    {
+      "Effect": "ROI x Attention",
+      "SubjectsUsed": 3,
+      "DF1": 1,
+      "DF2": 2,
+      "MeanInteractionContrast": 0.0583325033343949,
+      "TValue": 1.055519289274629,
+      "FValue": 1.114120970030818,
+      "PValue": 0.4018660758958023,
+      "PartialEtaSquared": 0.3577641911642861
+    }
+  ]
+}

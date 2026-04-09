@@ -1,0 +1,1713 @@
+                                                                                          RESEARCH ARTICLE
+
+
+
+
+                                      Modality-­specific tracking of attention
+                                      and sensory statistics in the human
+                                      electrophysiological spectral exponent
+                                      Leonhard Waschke1,2*, Thomas Donoghue3, Lorenz Fiedler4, Sydney Smith5,
+                                      Douglas D Garrett1,2, Bradley Voytek3,5,6,7*†, Jonas Obleser8,9*†
+                                      1
+                                       Max Planck UCL Centre for Computational Psychiatry and Ageing Research, Max
+                                      Planck Institute for Human Development, Berlin, Germany; 2Center for Lifespan
+                                      Psychology, Max Planck Institute for Human Development, Berlin, Germany;
+                                      3
+                                       Department of Cognitive Science, University of California, San Diego, La Jolla,
+                                      United States; 4Eriksholm Research Centre, Oticon A/S, Snekkersten, Denmark;
+                                      5
+                                       Neurosciences Graduate Program, University of California, San Diego, La Jolla,
+                                      United States; 6Halıcıoglu Data Science Institute, University of California, San Diego,
+                                      La Jolla, United States; 7Kavli Institute for Brain and Mind, University of California,
+                                      San Diego, La Jolla, United States; 8Department of Psychology, University of Lübeck,
+                                      Lübeck, Germany; 9Center of Brain, Behavior, and Metabolism, University of Lübeck,
+                                      Lübeck, Germany
+
+
+
+*For correspondence:
+                                      Abstract A hallmark of electrophysiological brain activity is its 1/f-­like spectrum – power
+​waschke@​mpib-​berlin.​mpg.​de
+                                      decreases with increasing frequency. The steepness of this ‘roll-­off’ is approximated by the spec-
+ (LW);                                tral exponent, which in invasively recorded neural populations reflects the balance of excitatory
+ ​bvoytek@​ucsd.​edu (BV);            to inhibitory neural activity (E:I balance). Here, we first establish that the spectral exponent
+  ​jonas.​obleser@​uni-​luebeck.​de   of non-­invasive electroencephalography (EEG) recordings is highly sensitive to general (i.e.,
+   (JO)                               anaesthesia-­driven) changes in E:I balance. Building on the EEG spectral exponent as a viable
+†
+ These authors share senior           marker of E:I, we then demonstrate its sensitivity to the focus of selective attention in an EEG
+authorship to this work               experiment during which participants detected targets in simultaneous audio-­visual noise. In
+                                      addition to these endogenous changes in E:I balance, EEG spectral exponents over auditory and
+Competing interest: See page
+                                      visual sensory cortices also tracked auditory and visual stimulus spectral exponents, respectively.
+20
+                                      Individuals’ degree of this selective stimulus–brain coupling in spectral exponents predicted
+Funding: See page 20                  behavioural performance. Our results highlight the rich information contained in 1/f-­like neural
+Preprinted: 14 January 2021           activity, providing a window into diverse neural processes previously thought to be inaccessible
+Received: 05 May 2021                 in non-­invasive human recordings.
+Accepted: 18 October 2021
+Published: 21 October 2021
+
+Reviewing Editor: Maria Chait,
+University College London,
+United Kingdom
+                                      Introduction
+                                      Non-­invasive recordings of electrical brain activity represent the aggregated post-­synaptic activity
+‍ ‍Copyright Waschke et al. This
+                                      of large cortical neuronal ensembles (Buzsáki et al., 2012). Frequency spectra of electrophysio-
+article is distributed under the
+                                      logical recordings commonly display quasi-­linearly decreasing power with increasing frequency (in
+terms of the Creative Commons
+Attribution License, which            log/log space; see Figure 1; see Miller et al., 2009; Voytek et al., 2015). In humans, this decrease
+permits unrestricted use and          is super positioned by several peaks, of which the most prominent is typically in the range of alpha
+redistribution provided that the      oscillations (~8–12 Hz; see Buzsáki et al., 2013). The overall decrease in power as a function of
+original author and source are        frequency, f, reflects aperiodic as opposed to oscillatory activity; the steepness of such 1/fχ spectra
+credited.                             can be captured by the spectral exponent χ, wherein smaller values reflect flatter spectra.
+
+
+Waschke et al. eLife 2021;0:e70068. DOI: https://​doi.​org/​10.​7554/​eLife.​70068                                                   1 of 25
+           Research article﻿﻿﻿﻿﻿                                                                                                                           Neuroscience
+
+                                          Importantly, inter-­individual differences in the steepness of human electroencephalography
+                                      (EEG), power spectral densities (PSD), estimated by the spectral exponent χ, are related to chrono-
+                                      logical age, behavioural performance, and display stable inter-­individual differences (Dave et al.,
+                                      2018; Donoghue et al., 2020; Sheehan et al., 2018; Voytek et al., 2015; Waschke et al., 2017).
+                                      Intra-­individual variations in EEG spectral exponents have been reported as a function of overall
+                                      arousal level and activation (Colombo et al., 2019; Lendner et al., 2020; Podvalny et al., 2015).
+                                      Based on computational models and invasive recordings of neural activity, it has been demon-
+                                      strated that electrophysiological spectral exponents capture the balance of excitatory and inhib-
+                                      itory neural activity (E:I; Gao et al., 2017), with recent causal, optogenetic work showing that
+                                      lower exponents are mechanistically linked to increased E:I balance (Chini et al., 2021). Although
+                                      unknown at present, it is plausible that differences in non-­invasive electrophysiological spectral
+                                      exponents might also reflect variations in E:I balance. Additionally, it remains unclear if specific,
+                                      behaviourally relevant intra-­individual E:I variations that accompany the allocation of attentional
+                                      resources in non-­human animals (Ferguson and Cardin, 2020; Kanashiro et al., 2017; Ni et al.,
+                                      2018) can be inferred in a similar manner in humans. An attentional shift towards a given sensory
+                                      modality is suggested to entail desynchronized activity (i.e., reduced low-­frequency oscillations
+                                      and increased high-­frequency power) in cortical areas that process information from the currently
+                                      attended domain (Cohen and Maunsell, 2011; Harris and Thiele, 2011). These shifts in desyn-
+                                      chronization likely trace back to an attention-­related change in E:I balance towards excitation
+                                      (Harris and Thiele, 2011; Zagha and McCormick, 2014), which is thought to manifest in a reduc-
+                                      tion of spectral exponents (Gao et al., 2017; Waschke et al., 2019). If EEG spectral exponents
+                                      indeed represent a sensitive approximation of E:I balance, selective attention should also result in
+                                      a topographically specific decrease of exponents. Such attention-­related decreases in EEG spectral
+                                      exponents should take place over and above potential changes in alpha oscillations which have
+                                      long been assumed to capture dynamics of sensory cortical inhibition in the service of selective
+                                      attention (Jensen and Mazaheri, 2010; Klimesch et al., 2007).
+                                          A conjecture of the present study thus is that 1/f-­like EEG activity captures changes in the E:I
+                                      balance of underlying neural populations. Such a non-­invasive approximation of variations in human
+                                      E:I would be of great value, enabling investigations of processes previously inaccessible using non-­
+                                      invasive imaging techniques. This includes the role of E:I in sensory processing and perception (Wehr
+
+
+
+
+                                        A                                                             B
+                                                   6
+                                                                                                                          3                                           3
+                                                                                                       EEG PSD exponent
+
+
+
+
+                                                                                                                                             E<I
+                                                   4                                                                                                                  2
+                                        log(PSD)
+
+
+
+
+                                                                                                                          2
+
+                                                   2                                                                      1                                           1
+                                                       Propofol               Ketamine
+                                                       Awake                  Awake                                                          E>I
+                                                                                                                          0      p = .0009             p = .0009      0
+                                                   0
+                                                           10    30 60            10    30 60                                 Awake Propofol       Awake Ketamine
+                                                       Frequency [Hz]         Frequency [Hz]
+
+                                      Figure 1. Electroencephalography (EEG) spectral exponents track anaesthesia-­induced E:I changes. (A)
+                                      Normalized EEG spectra averaged across five subjects and five central electrodes (inset) displaying a contrast
+                                      between rest and propofol (left) and ketamine anaesthesia (right). Spectral parameterization yielded aperiodic fits
+                                      that estimated the spectral exponent (dashed lines) and full fits that included oscillatory spectral peaks (transparent
+                                      lines). (B) Pairwise scatter plots depicting subject-­wise averaged EEG spectral exponents during awake rest,
+                                      propofol (left) and ketamine (right). Coloured dots represent spectral exponents of 5 s snippets, black horizontal
+                                      bars single subject means. p-­Values based on 1000 random permutations of data.
+                                      The online version of this article includes the following figure supplement(s) for figure 1:
+                                      Figure supplement 1. Raw EEG power spectra during awake rest, ketamine, and propofol anaesthesia.
+                                      Figure supplement 2. Topographically-­resolved t-­statistics comparing EEG spectral exponents between awake
+                                      rest and different anaesthetics.
+
+
+
+Waschke et al. eLife 2021;0:e70068. DOI: https://​doi.​org/​10.​7554/​eLife.​70068                                                                                2 of 25
+           Research article﻿﻿﻿﻿﻿                                                                                                      Neuroscience
+
+                                      and Zador, 2003; Wörgötter et al., 1998), selective attention (Harris and Thiele, 2011) and ageing
+                                      (Luebke et al., 2004), and not least in disease (Cummings et al., 2009; Dani et al., 2005; Lisman,
+                                      2012).
+                                          We here will demonstrate the sensitivity of EEG spectral exponents to variations in E:I in two ways.
+                                      First, predicated on the differential effects of propofol and ketamine (Concas et al., 1991; Deane
+                                      et al., 2020; Franks, 2008) on E:I (im-­)balance, and building on invasive as well as modelling work, we
+                                      compare EEG spectra of a previously published dataset (Sarasso et al., 2015) between quiet wake-
+                                      fulness, propofol, and ketamine anaesthesia and demonstrate that EEG spectral exponents are valid
+                                      markers of broad intra-­individual variations in E:I balance. Considering the EEG spectral exponent as
+                                      a viable estimate of E:I balance, we then sought to test the extent to which it could be modulated also
+                                      through a cognitive manipulation.
+                                          Second, we investigated the critical role of E:I balance in attention. We analysed data from human
+                                      participants who performed a challenging multisensory detection task during which they had to
+                                      attend to one of two concurrently stimulated sensory modalities (auditory vs. visual) to detect faint
+                                      target stimuli. Our results demonstrate that despite constant multisensory input, selective attention
+                                      entails a modality-­specific reduction of spectral exponents (spectral flattening) that is in line with an
+                                      increased E:I ratio.
+                                          When aiming to explain the 1/f spectral exponent of the EEG and its relation to E:I balance, it is
+                                      important to also consider potential other factors that might alter spectral exponents. This is relevant
+                                      especially since 1/f-­like processes are not limited to the brain, but are ubiquitous in nature (Brown
+                                      et al., 2002; Coensel et al., 2003; Keshner, 1982; Mandelbrot and Wheeler, 1983). Given reports
+                                      of behaviourally relevant synchronization of oscillatory brain activity with oscillatory sensory inputs
+                                      (Breska and Deouell, 2017; Henry et al., 2014; Lakatos et al., 2008; Spaak et al., 2014), this raises
+                                      the question of whether a similar link might exist between the 1 /f profiles of neural responses and
+                                      sensory inputs. Indeed, even speech signals show a pronounced 1 /f shape within their amplitude
+                                      modulation (AM) spectrum (see e.g., Attias and Schreiner, 1997). Hence, 1/f-­like sensory inputs
+                                      might hold ecological relevance. However, despite first non-­human in vitro and in vivo evidence for
+                                      such a neural tracking of 1 /f sensory signals (Nozaki et al., 1999; Qu et al., 2019; Yu et al., 2005), it
+                                      is unclear at present if the 1 /f structure of sensory inputs is tracked by 1/f-­like non-­invasively recorded
+                                      neural activity in humans.
+                                          How would 1 /f characteristics of sensory input map onto 1 /f of neural activity, if not by changing
+                                      endogenous E:I balance? Most parsimoniously, a spectral-­exponent concordance between sensory
+                                      statistics and EEG activity might trace back to the superposition of postsynaptic potentials, the main
+                                      source of EEG signals (Buzsáki et al., 2012). Postsynaptic potentials in sensory cortical areas could
+                                      temporally align and scale with the magnitude of sensory stimuli and hence result in a mimicking of
+                                      the stimulus spectrum, as has been suggested for oscillatory signals and steady state evoked poten-
+                                      tials (e.g., Norcia et al., 2015) and broadband signals or speech (Lalor et al., 2009). It thus appears
+                                      plausible that the spectral exponent of the human brain will capture and prove not only endogenous
+                                      changes in E:I balance but also reflect statistical features of the sensory input. If such non-­oscillatory
+                                      neural tracking of 1 /f sensory features (i.e., an alignment of neural and sensory spectral exponents) is
+                                      non-­invasively detectable in humans, this would greatly extend the toolset of perceptual neuroscience
+                                      to including a wide range of naturalistic (1/f-­like) stimuli.
+                                          Thus, in addition to neurochemical and attentional effects on EEG spectral exponents that likely
+                                      capture changes in E:I balance, we investigated the link between environmental 1 /f input and 1/f-­like
+                                      brain activity. We tested the single trial relationship between 1 /f sensory features and 1 /f EEG spec-
+                                      tral exponents. Revealing modality-­specific and topographically distinct links of stimulus exponents
+                                      and EEG spectral exponents that explain inter-­individual differences in task performance, we present
+                                      evidence for the behaviourally-­relevant neural tracking of 1/f-­like sensory features.
+
+
+
+                                      Results
+                                      Establishing the validity of the EEG spectral exponent as a non-invasive
+                                      marker of E:I
+                                      Previous invasive animal work has demonstrated the sensitivity of spectral exponents to anaesthesia-­
+                                      related changes in the balance of excitatory and inhibitory neural activity (E:I balance; Gao et al.,
+
+
+Waschke et al. eLife 2021;0:e70068. DOI: https://​doi.​org/​10.​7554/​eLife.​70068                                                          3 of 25
+           Research article﻿﻿﻿﻿﻿                                                                                                                                                Neuroscience
+
+                                      2017). To expand these results and test, the sensitivity of non-­invasively recorded human EEG to
+                                      physiological changes in E:I balance, we contrasted spectral exponents of human EEG recordings
+                                      between quiet wakefulness and anaesthesia for two different general anaesthetics: propofol and
+                                      ketamine. Both anaesthetics exert widespread effects on the overall level of neural activity (Taub
+                                      et al., 2013) as well as on oscillatory activity in the range of alpha and beta (8–12 Hz; ~ 15–30 Hz).
+                                      Importantly, however, propofol is known to commonly result in a net increase of inhibition (Concas
+                                      et al., 1991; Franks, 2008) whereas ketamine results in a relative increase of excitation (Deane
+                                      et al., 2020; Miller et al., 2016). In accordance with invasive work and single cell modelling (Chini
+                                      et al., 2021; Gao et al., 2017), propofol anaesthesia should thus lead to an increase in the spec-
+                                      tral exponent (steepening of the spectrum) and ketamine anaesthesia to a decrease (flattening).
+                                      Based on previous results, the effect of anaesthesia on EEG spectral exponents is expected to be
+                                      highly consistent and display little topographical variation (Lendner et al., 2020). For simplicity,
+                                      we focused on a set of five central electrodes that receive contributions from many cortical and
+                                      subcortical sources (see Figure 1) but report topographically resolved effects in the supplements
+                                      (see Figure 1—figure supplement 2). Here, propofol anaesthesia led to an overall increase in EEG
+                                      power which was especially pronounced in the alpha-­beta range. Ketamine anaesthesia decreased
+                                      the frequency of alpha oscillations and supressed power in the beta range. Importantly, however,
+                                      EEG spectral exponents that were estimated while accounting for changes in oscillatory activity
+                                      increased under propofol and decreased under ketamine anaesthesia in all participants (both pper-
+                                      muted < 0.0009, Figure 1). These results replicate previous invasive findings and support the validity
+
+                                      of EEG spectral exponents as markers of overall E:I balance in humans.
+
+                                      Can the EEG spectral exponent track attentional focus and sensory
+                                      statistics?
+                                      The findings outlined above demonstrate the ability of the EEG spectral exponent to non-­invasively
+                                      track intra-­individual changes in E:I balance. Under the presumption that the spectral exponent can
+                                      thus be used as a viable marker of E:I balance in general, we then sought to test the extent to
+
+
+
+
+                                        A                      “Detect regular visual AM“                      “Detect regular auditory AM“
+
+
+
+
+                                                                                                                                                                Energy [a.u.]
+                                                                    1         2           3                        1          2              3
+                                                                                                                                                   time [s]
+
+                                        B                Frequency spectrum                   AM spectrum              C
+                                                                                                               XAM                    .8 μ = .70 μ = .73
+                                                                                                                                           aud        vis
+                                         log10(power)
+
+
+
+
+                                                        –.2                              .4
+                                                                                                                           Accuracy
+
+
+
+
+                                                               P(f ) = a + 1/fx                                  0
+                                                                                          0
+                                                                                                                                      .7
+                                                        –.8                                                      1
+                                                                  Xfreq = 0             –.4                      2
+                                                    –1.4                                                                              .6         t(23) = 5.8
+                                                                                        –.8                      3                               p =7e-
+                                                        –2
+                                                         200            400       600             5 10 20                             .5
+                                                                                                                                       Auditory Visual
+                                                              Frequency [Hz]                  Frequency [Hz]
+
+                                      Figure 2. Task design and behavioural performance. (A) Participants were simultaneously presented with
+                                      auditory and visual amplitude modulated (AM) noise and had to detect periods of sinusoidal AM (grey box) in the
+                                      luminance variations of a visually presented disk (left) or in auditory presented white noise (right) by pressing a
+                                      button. Example visual stimuli correspond to spectral exponents of 0 (left) and 2 (right), auditory stimuli to spectral
+                                      exponents of 2 (left) and 1 (right). (B) Frequency spectra for four sets of AM spectra (left) demonstrate the identical
+                                      flat spectra (white noise), further visualized by artificially offset spectra in the inset. AM spectra displayed spectral
+                                      exponents between 0 and 3 (right). (C) Auditory accuracy (70 %) was significantly lower than visual accuracy (73 %).
+                                      Dots represent single subject data, horizontal lines the mean, and vertical lines ± one standard error.
+
+
+
+Waschke et al. eLife 2021;0:e70068. DOI: https://​doi.​org/​10.​7554/​eLife.​70068                                                                                                  4 of 25
+           Research article﻿﻿﻿﻿﻿                                                                                                   Neuroscience
+
+                                      which the spectral exponent could be modulated through cognitive manipulation, rather than through
+                                      pharmacological intervention. Accordingly, using an audio-­visual decision-­making task, we examined
+                                      selective attention-­related variations in the EEG spectral exponent. In addition, expanding on the idea
+                                      of 1/f-­like sensory signals being tracked by cortical activity, we used these data to test a link between
+                                      the spectral exponents of audio-­visual stimuli and recorded EEG signals.
+
+                                      Behavioural performance in a multimodal detection task
+                                      Participants (N = 24) performed a challenging multisensory task during which participants had to
+                                      detect brief time periods during which the AM of the presented white noise switched from aperiodic
+                                      to sinusoidal (Figure 2A). In detail, participants attended either auditory or visual noise stimuli, which
+                                      were always presented simultaneously and displayed AM spectra with spectral exponents between
+                                      0 and 3 (Figure 2B). While training and adaptive adjustments of difficulty (see methods for details)
+                                      ensured that the task was challenging but doable in both modalities (average accuracy ≥ 70 %), partic-
+                                      ipants performed better during visual compared to auditory trials (t23 = 5.8, p = 7 × 10–6, Cohen’s d =
+                                      1.18; Figure 2C).
+
+                                      Modality-specific attention selectively reduces the EEG spectral
+                                      exponent
+                                      To further explore the sensitivity of EEG spectral exponents to specific experimental manipulations,
+                                      we investigated changes in selective attention, which have been proposed to coincide with a relative
+                                      increase of excitatory neural activity in sensory cortices of the attended domain. Average EEG spec-
+                                      tral exponents for central and occipital regions of interest (see insets in Figure 3) were controlled for
+                                      neural alpha power and a set of additional nuisance variables (see Methods for details and control
+                                      analyses for a separate analysis of alpha power) and compared between auditory and visual attention
+                                      using a 2 × 2 repeated measures analysis of variance. In addition to a main effect of attentional focus
+                                      (F1,92 = 12.98, p = 0.0005, partial eta squared = 0.124), this analysis revealed an interaction between
+                                      attentional focus and ROI (F1,92 = 12.91, p = 0.0005, partial eta squared = 0.123). Notably, EEG spec-
+                                      tral exponents at occipital electrodes strongly decreased (spectra flattened) under visual compared to
+                                      auditory attention (t23 = 7.4, p = 1 × 10–7, Cohen’s d = 1.52; see Figure 3B), while this was the case to
+                                      a much lesser extent at central electrodes (t23 = 2.6, p = 0.01, Cohen’s d = 0.54).
+                                          The topographical specificity of this attention-­    induced spectral flattening was qualitatively
+                                      confirmed by a cluster-­based permutation test on the relative (z-­scored) single-­subject EEG spectral
+                                      exponent differences between auditory and visual attention, revealing a central, negative cluster (p =
+                                      0.04) and an occipital positive cluster (p = 0.01). Thus, the selective allocation of attentional resources
+                                      to one modality results in a flattening of the EEG power spectrum over electrodes typically associated
+                                      with this modality, especially for occipital electrodes during visual attention.
+
+                                      1/f-like stimulus properties are tracked by modality-specific changes in
+                                      EEG spectral exponent
+                                      Next, our goal was to delineate how changes in the EEG spectral exponent might be driven by
+                                      sensory input statistics, instead of endogenous changes to E:I balance. In addition to attention-­related
+                                      variations in brain dynamics, we probed the link between spectral exponents of sensory stimuli and
+                                      EEG activity. This approach departs from the focus on EEG spectral exponents as a non-­invasive
+                                      approximation of E:I and aims to test how the alignment of sensory input with sensory cortical activity
+                                      could shape EEG spectral exponents to mimic the spectra of sensory signals.
+                                         Electrode-­wise linear mixed effect models of EEG spectral exponents were used to test the rela-
+                                      tionship between the AM spectral exponents of presented stimuli and recorded EEG activity (see
+                                      model details in Supplementary file 1). Of note, the impact of early sensory-­evoked responses on
+                                      estimates of 1 /f stimulus tracking (i.e., the linear relationship between EEG spectral exponents and
+                                      AM stimulus spectral exponents) was excluded by limiting analyses to the time period between 600
+                                      m s after stimulus onset and target onset. Single trial parameterizations of power spectra provided
+                                      excellent fits for the vast majority of trials (mean R2 > 0.84 at all electrodes, see Figure 1—figure
+                                      supplement 2b). Note that reliable spectral parameterization is key to disentangle oscillatory from
+                                      aperiodic activity, enabling us to analyse EEG spectral exponents which otherwise would be confused
+                                      with a mix of low frequency and high frequency power. A main effect of auditory stimulus exponent,
+
+
+Waschke et al. eLife 2021;0:e70068. DOI: https://​doi.​org/​10.​7554/​eLife.​70068                                                       5 of 25
+           Research article﻿﻿﻿﻿﻿                                                                                                                               Neuroscience
+
+
+                                        A       EEG PSD exponents                      B
+                                             auditory – visual attention                                      .15
+                                                                                                                                               Central
+
+
+
+
+                                                                                       EEG PSD exp [resid]
+                                                                                                                                               Occipital
+                                                                                                              .05
+
+
+                                                                                                             –.05
+                                                                                                                    ROI x Attention
+                                                                                                                    F92 = 12.91
+                                                                                                                    p = .0005
+                                                       –3         0           3                              –.15
+                                                                 t23                                                Auditory                  Visual
+
+                                        C                             Aud attention                           0.5
+                                                        0             Vis attention
+
+                                                      –0.5                                                     0
+                                         log10(PSD)
+
+
+
+
+                                                      –1.0                                                   –0.5
+                                                                 Low          High                                      Low            High
+                                                      –1.5                                                    –1
+
+                                                      –2.0   1
+                                                                 Hz
+                                                                       3 40
+                                                                               Hz 55
+                                                                                                             –1.5   1
+                                                                                                                        Hz
+                                                                                                                              3   40
+                                                                                                                                       Hz
+                                                                                                                                              55
+
+                                                                         10     30 50                                           10     30 50
+                                                                   Frequency [Hz]                                         Frequency [Hz]
+
+                                      Figure 3. Electroencephalography (EEG) spectral exponents track the focus of selective attention. (A) t-­values of
+                                      the average difference between EEG spectral exponents during auditory and visual attention. Note that exponents
+                                      were controlled for neural alpha power and other confounding variables before subject-­wise differences were
+                                      calculated. A central negative and an occipital positive cluster are clearly visible. (B) Average central (lilac) and
+                                      occipital EEG spectral exponents (teal) for auditory and visual attention (residuals shown). Horizontal bars denote
+                                      the grand average. While visual attention as compared to auditory attention was associated with a decrease of
+                                      spectral exponents at central and occipital sites, this decrease was more pronounced at occipital electrodes.
+                                      This interaction of ROI × Attention is captured by the cross-­over of lilac and teal lines. (C) Grand average spectra
+                                      for auditory (blue) and visual attention (red), shown for a central (left) and an occipital ROI (right). Insets display
+                                      enlarged versions of spectra for low and high frequencies, separately.
+                                      The online version of this article includes the following figure supplement(s) for figure 3:
+                                      Figure supplement 1. Evoked responses (ERPs) as a function of attentional focus.
+
+
+                                      capturing the trial-­wise positive linear relationship between auditory AM spectral exponents and EEG
+                                      spectral exponents (i.e., neural tracking) was found at a set of four central electrodes (all z > 3.5,
+                                      all pcorrected < 0.02; see Figure 4A). Similarly, a positive main effect of visual stimulus exponent was
+                                      present at a set of three occipital electrodes (all z > 3.7, all pcorrected < 0.01; see Figure 4A). Hence,
+                                      EEG spectral exponents displayed a topographically resolved tracking of stimulus exponents of both
+                                      modalities. Additionally, standardized single subject estimates of stimulus tracking at both electrode
+                                      clusters identified by the mixed model approach were extracted after controlling for covariates also
+                                      used in the final mixed model and revealed qualitatively similar results for both auditory (t23 = 5.1, p
+                                      = 0.00004, Cohen’s d = 1.03) and visual stimulus tracking (t23 = 3.9, p = 0.0008, Cohen’s d = 0.79; see
+                                      Figure 4A).
+
+
+
+
+Waschke et al. eLife 2021;0:e70068. DOI: https://​doi.​org/​10.​7554/​eLife.​70068                                                                                 6 of 25
+           Research article﻿﻿﻿﻿﻿                                                                                                                                  Neuroscience
+
+
+                                        A          Mixed model                      Single subject       B Tracking x                            Auditory          Visual
+                                                                                                             attention                           attention       attention
+                                                                                                                                                       t = 2.4, p = .03
+                                                                                   .4                                                       .4
+
+
+
+
+                                                                                                                            AM exponents
+                                                                    AM exponents
+                                                                                   .2                                                       .2
+
+
+
+
+                                        Auditory
+                                                                                    0                                                       0
+
+                                                                               –.2                                                         –.2
+                                                                                        tavg_est = 5.1
+                                                                               –.4                                                         –.4
+                                                                                                                                                      t = 1.0, p = .33
+                                                                                   .6                                                       .6
+
+
+
+
+                                                                                                                            AM exponents
+                                                                    AM exponents
+                                                                                                                                            .3
+                                                                                   .2
+                                                                                                                                            0
+                                        Visual
+
+
+
+
+                                                                               –.2
+                                                                                                                                           –.3
+                                                                                        tavg_est = 3.9
+                                                                               –.6                                                         –.6
+                                                   0 1 2 3 4                           –2 0 2              –2 0 2                                -2 0 2      -2 0 2
+                                                     tmixed model                  EEG PSD exponents         tmixed model                          EEG PSD exponents
+
+                                      Figure 4. Electroencephalography (EEG) spectral exponents track stimulus spectral exponents. (A) Topographies
+                                      depict t-­values for the main effect of stimulus spectral exponent, taken from a mixed model of EEG spectral
+                                      exponents. White dots represent electrodes with significant effects after Bonferroni correction. Auditory stimulus
+                                      tracking (upper row) clusters at central electrodes, visual stimulus tracking (lower row) at occipital electrodes.
+                                      Line plots show single subject tracking estimates (standardized betas), dark grey lines represent negative betas,
+                                      black lines the grand average. (B) Topographies show t-­values for the interaction of attentional focus and stimulus
+                                      spectral exponent, taken from the same mixed model as in A. Positive clusters appear over central (auditory) and
+                                      occipital (visual) areas and represent improved tracking during selective attention to the modality in question. Line
+                                      plots visualize single subject effects of selective attention on stimulus tracking for the clusters found in A (insets).
+                                      Note that t-­values for the auditory stimulus × attention interaction were inverted to remove the sign change
+                                      caused by zero-­centred effect coding of attentional focus. In this way, positive t-­values represent evidence for an
+                                      increase in stimulus tracking if attention is directed towards this modality.
+                                      The online version of this article includes the following figure supplement(s) for figure 4:
+                                      Figure supplement 1. Evoked responses (ERPs) as a function of stimulus spectral exponents.
+                                      Figure supplement 2. Trial-­wise spectral parameterization fit statistics and examples.
+                                      Figure supplement 3. Grand average auditory (top) and visual (bottom) temporal response functions for auditory
+                                      (blue) and visual attention (red).
+                                      Figure supplement 4. Overview of backward model performance.
+                                      Figure supplement 5. Predicted Electroencephalography (EEG) spectra.
+                                      Figure supplement 6. Model comparison topographies.
+                                      Figure supplement 7. Mixed model results, controlling for single trial performance.
+
+
+
+
+                                      Stimulus tracking in EEG spectral exponent interacts with attentional
+                                      focus
+                                      To further investigate how the just-­observed neural tracking of stimulus spectral exponents might interact
+                                      with the putatively E:I-­balance-­mediated changes in attentional focus, we tested for stimulus exponent×
+                                      attention interactions on the observed EEG spectral exponent, within a mixed-­model framework.
+                                         The interaction of auditory stimulus exponents and attentional focus surfaced as a positive central
+                                      cluster, and the interaction of visual stimulus exponents and attentional focus yielded a positive occipital
+                                      cluster (see Figure 4B).
+
+
+Waschke et al. eLife 2021;0:e70068. DOI: https://​doi.​org/​10.​7554/​eLife.​70068                                                                                       7 of 25
+           Research article﻿﻿﻿﻿﻿                                                                                                      Neuroscience
+
+                                         As can be discerned from the topographies in Figure 4B, selective attention likely improved the
+                                      tracking of stimulus spectral exponents over sensory-­specific areas, separately for each sensory domain.
+                                      To extract single subject estimates of the stimulus × attention interaction, we controlled for several covari-
+                                      ates, focusing on EEG spectral exponents averaged within the clusters that displayed significant tracking
+                                      (see above). Paired t-­tests comparing standardized regression coefficients that represent the strength of
+                                      neural stimulus tracking revealed a significant increase of auditory stimulus tracking under auditory atten-
+                                      tion (t23 = 2.4, p = 0.03, Cohen’s d = 0.49). Visual stimulus tracking did not significantly improve under
+                                      visual attention, though the direction of the effect was the same (t23 = 1.0, p =0 .33, Cohen’s d = 0.20).
+                                      Thus, modality-­specific attention was selectively associated with an improvement in the neural tracking
+                                      of auditory AM stimulus spectra.
+
+                                      Evoked responses and spectral power estimates do not index the
+                                      spectral exponent of audiovisual stimuli
+                                      To test whether conventional estimates of sensory evoked EEG activity tracked the spectral exponent
+                                      of stimuli, we analysed evoked potentials (ERPs) at the single-­trial level. This analysis did not reveal
+                                      significant ERP clusters for either auditory (p > 0 .3) or visual (p > 0.2) spectral AM tracking (see
+                                      Figure 4—figure supplement 1 for ERPs). The absence of such effects is visualized in Figure 4—
+                                      figure supplement 4 which displays ERPs time-­courses for four bins of increasing auditory as well
+                                      as visual AM spectral exponents. In contrast to 1 /f EEG exponents, conventional metrics of sensory
+                                      evoked EEG activity were thus insensitive to the AM spectral exponents of presented stimuli.
+                                         Furthermore, to estimate the specificity of the link between EEG spectral exponents and stim-
+                                      ulus exponents, we also tested the tracking of stimulus exponents within low-­frequency (1–5 Hz) and
+                                      alpha power (8–12 Hz). To this end, we inverted linear mixed models to either include auditory or
+                                      visual stimulus exponent as the dependent variable and low-­frequency power, alpha power, or EEG
+                                      spectral exponents as predictors of interest (covariates kept constant across models). Model compar-
+                                      isons revealed better model fits based on EEG spectral exponents throughout (see Figure 4—figure
+                                      supplement 6). Only when modelling visual stimulus exponents, alpha power explained significantly
+                                      more variance than EEG spectral exponents at one parietal electrode that was not part of the signifi-
+                                      cant tracking cluster reported above (Figure 4A).
+                                      The extent of modality-specific spectral-exponent tracking predicts
+                                      behavioural performance
+                                      Next, to investigate the link between individual levels of neural stimulus tracking and behavioural perfor-
+                                      mance, we computed between-­subject correlations of standardized stimulus tracking betas (auditory
+                                      and visual) and common metrics of behavioural performance (accuracy and response speed, separately
+                                      for both modalities) using a multivariate partial least squares analysis (PLS; see Methods for details;
+                                      McIntosh et al., 1996). This model revealed one significant latent variable (p = 0.03) that captured the
+                                      low-­dimensional latent space of the correlation between neural stimulus tracking and behavioural perfor-
+                                      mance, which displayed a clear fronto-­central topography (Figure 5A).
+                                          At the overall latent level, both auditory (rho = 0.49, p = 0.016) and visual stimulus tracking (rho
+                                      = 0.43, p = 0.035) were significantly correlated with performance across subjects (Figure 5B). In
+                                      detail, auditory stimulus tracking was positively correlated with auditory response speed (rho = 0.30,
+                                      CI = [0.03, 0.64]) but negatively correlated with visual accuracy (rho = –0.28, CI = [–0.62, –0.06]) and
+                                      response speed (rho = –0.36, CI = [–0.73, –0.17]). Analogously, visual stimulus tracking was positively
+                                      linked with visual accuracy (rho = 0.31, CI = [0.15, 0.68]) and response speed (rho = 0.35, CI = [0.11,
+                                      0.72]; see Figure 5A), but showed no significant relationship with auditory performance.
+                                          Taken together, participants who displayed stronger neural tracking of AM stimulus spectra also
+                                      performed better. However, the behavioural benefit of stimulus tracking was modality-­specific: perfor-
+                                      mance in one sensory domain (e.g., auditory) only benefited from tracking within that domain, but
+                                      not in the other (e.g., visual). Instead, visual detection performance was slower and less accurate in
+                                      individuals who displayed strong neural tracking of 1/f-­like auditory stimulus features.
+
+
+
+
+Waschke et al. eLife 2021;0:e70068. DOI: https://​doi.​org/​10.​7554/​eLife.​70068                                                          8 of 25
+           Research article﻿﻿﻿﻿﻿                                                                                                                                    Neuroscience
+
+
+                                        A                        Stimulus tracking x performance                         B
+
+
+
+
+                                                                                                                                                                                    Less accurate
+                                                                            correlation                                                     rho = 0.49
+
+
+
+
+                                                                                                                                                                                       Slower
+                                                                                                                                                                  Faster
+                                                                                              4                                        0    p = 0.016
+
+
+
+
+                                                                                                                         Performance
+                                                                                              3
+
+
+
+
+                                                                                                           BSR
+                                                                                              2                                    –10
+
+
+
+
+                                                                                                                                                                                            More accurate
+                                                                                                       1
+
+
+
+
+                                                                                                                                                                  Slower
+
+                                                                                                                                                                                   Faster
+                                                                                                       0                           –20
+                                                                                                                                            30   50 70   90 110
+                                                        .8
+                                                                                                                                             Auditory Tracking
+
+                                                        .4
+
+
+
+
+                                                                                                                                                                           More accurate
+                                        Spearman rho
+
+
+                                                                                                                                       18
+
+
+
+
+                                                                                                                                                                  Faster
+                                                        0                                                                              14
+
+
+
+
+                                                                                                                         Performance
+                                                                                                                                       10
+                                                       –.4
+
+
+
+
+                                                                                                                                                                           Less accurate
+                                                                                                           AM tracking
+                                                                                                             Auditory                   6            rho = 0.43
+
+
+
+
+                                                                                                                                                                  Slower
+                                                                                                             Visual                                  p = 0.035
+                                                       –.8                                                                              2
+                                                                    ry                                                                      50 70 90 110
+                                                                                l
+                                                                             ua y             ry d          l ed
+                                                                 ito cy                     to ee isua spe
+                                                               d
+                                                             Au cura      Vis urac udi e sp           V se                                    Visual Tracking
+                                                                              c     A ns                  n
+                                                               ac          ac           p o          s po
+                                                                                  r e s          r e
+
+                                      Figure 5. Stimulus tracking explains inter-­individual differences in performance. (A) Results of a multivariate
+                                      neuro-­behavioural correlation between stimulus tracking and performance using partial least squares analysis
+                                      (PLS). The topography depicts bootstrap ratios (BSR) of the first latent variable and can be interpreted as z-­values.
+                                      Within the smaller topography, BSRs are thresholded at a BSR of 2 (p < 0.05). Bar graphs represent the correlation
+                                      (Spearman rho) between auditory (blue) and visual stimulus tracking (red) with performance (accuracy as % correct
+                                      and response speed; RS in s–1) in both modalities. Vertical lines denote 95 % bootstrapped confidence intervals.
+                                      (B) Scatter plots of latent correlations between latent auditory (upper panel) and visual tracking (lower panel) with
+                                      latent performance, respectively. Auditory stimulus tracking was positively linked with auditory performance but
+                                      negatively linked with visual performance. Visual stimulus tracking was positively linked with visual performance.
+                                      Headphones and eye symbolize auditory and visual performance, respectively.
+
+
+                                      Control analysis: no stimulus-exponent effects on evoked potentials or
+                                      oscillatory power
+                                      To compare established metrics of early sensory processing, we contrasted evoked EEG activity
+                                      of different attention conditions. Event-­related potentials (ERPs) after noise onset were compared
+                                      between auditory and visual attention for electrodes Cz and Oz, separately. While there was no signif-
+                                      icant attention-­related ERP difference found at electrode Cz, early ERP components at electrode Oz
+                                      were increased during visual attention (~.08 –.15 s post-­stimulus, pcorrected < 0.05; see Figure 3—figure
+                                      supplement 1).
+                                         Also, we subjected single trial alpha power (after partializing for EEG spectral exponents) from the
+                                      ROIs shown in Figure 3 to the same ANOVA (Attention (2) × ROI (2)) as EEG spectral exponents. This
+                                      analysis revealed a main effect of attention (F = 20.3, p = 0.00002, partial eta squared = 0.180) as well
+                                      as an interaction of attention and ROI (F = 20.4, p = 0.00002, partial eta squared = 0.181). Hence,
+                                      alpha power increased from visual to auditory attention in a region-­specific manner, with stronger
+                                      increases over occipital cortical areas (see spectra in Figure 3C).
+                                         Importantly, this attention-­related change in alpha power took place over and above the observed
+                                      attentional modulation of EEG spectral exponents for at least three reasons: First, spectral parameter-
+                                      ization separates oscillatory and non-­oscillatory components, dissecting alpha power from the spec-
+                                      tral exponent (Donoghue et al., 2020). Second, and to account for shared variance between alpha
+                                      power and EEG spectral exponents that might occur due to fitting issues, each measure had been
+                                      partialed out from each other to account for collinear contributions of the two. Third, attention-­related
+
+
+Waschke et al. eLife 2021;0:e70068. DOI: https://​doi.​org/​10.​7554/​eLife.​70068                                                                                                        9 of 25
+           Research article﻿﻿﻿﻿﻿                                                                                                   Neuroscience
+
+                                      modulations of alpha power and EEG spectral exponents displayed no significant correlation across
+                                      participants (all electrode-­wise pFDR > 0.15).
+                                         The presence of modality-­specific, attention-­dependent changes despite these controls strongly
+                                      suggests that neural alpha power, as well as EEG spectral exponents, track distinct changes in neural
+                                      activity that accompany attentional shifts, but they are not affected by the spectral content of the
+                                      stimuli themselves.
+
+                                      Exploratory analysis: estimating temporal response functions to link
+                                      stimulus spectra and resulting EEG spectra
+                                      To directly test to what degree spectral exponent changes in the stimulus material become reflected
+                                      in the spectral exponent of the EEG response via a time-­resolved, evoked-­response–like ‘neural
+                                      tracking’ (Obleser and Kayser, 2019), we also employed an alternative analysis framework to esti-
+                                      mate the link between sensory input and electrophysiological activity in the time domain. Specifically,
+                                      we used temporal response functions (TRF; Crosse et al., 2016; Lalor and Foxe, 2010; Wöstmann
+                                      et al., 2016) to capture the temporally resolved multivariate linear relationship between EEG and
+                                      continuous sensory input.
+                                          After estimating a modality-­specific impulse response function (see Figure 4—figure supplement
+                                      3), this function can be used to either reconstruct stimulus input (backward model) or predict neural
+                                      recordings (forward model) from the combination of estimated TRFs and EEG data or stimulus time
+                                      series. Importantly, auditory response functions appeared unreliable and displayed an uncommon
+                                      shape with only one peak at a lag of 200 ms whereas visual response functions appeared stable. In
+                                      line with his observation, backward models only yielded significant stimulus reconstruction for the
+                                      visual domain (see Figure 4—figure supplement 4). Given the absence of reliable auditory TRFs and
+                                      backward model predictions, we modelled EEG time-­series based on a canonical TRF (grand average
+                                      visual TRF) and stimulus data. This simplistic model indeed produced EEG data whose spectral expo-
+                                      nents were positively linked with the spectra of presented stimuli (Figure 4—figure supplement 5)
+                                      both for the auditory (β = 0.37, SE = 0.08, t = 4.3, p < 0.0001) and the visual domain (β = 0.59, SE =
+                                      0.07, t = 8.9, p = 0).
+                                          Hence, while TRF-­based models were unable to empirically demonstrate a significant link between
+                                      1/f-­like stimulus input and 1/f-­like EEG activity given the data analysed in the current manuscript,
+                                      these results illustrate the general feasibility and potency of such an approach. However, future work
+                                      is needed to empirically demonstrate that a positive link between the spectral exponents of sensory
+                                      input and EEG activity traces back to the temporal alignment of both. Overall, and in given our data, a
+                                      spectrally based approach that directly links spectra of presented stimuli with those of recorded EEG
+                                      appears as the more powerful approach to detect an alignment of input and neural activity.
+
+
+                                      Discussion
+                                      We have presented evidence for the sensitivity of the EEG spectral exponent to a variety of influ-
+                                      ences — neurochemical, cognitive, and sensory in nature. Jointly, these results underscore the value
+                                      of 1/f-­based neural measures such as the spectral exponent for studying the neural bases of percep-
+                                      tion and behaviour. Specifically, we here have shown that the EEG spectral exponent (1) reflects
+                                      systemic, anaesthesia-­induced changes in brain state closely linked to E:I balance, (2) captures focal
+                                      attention-­related changes in E:I brain state, and (3) simultaneously is able to track sensory stimuli by
+                                      way of stimulus-­specific spectral exponents. Furthermore, when presenting stimuli in the auditory and
+                                      visual domain in parallel, stimulus tracking retained its modality-­specificity in the spatial distribution
+                                      of EEG spectral exponents. Not least, EEG spectral exponents explained inter-­individual variance
+                                      in behavioural performance, underlining the functional relevance of 1 /f processes in human brain
+                                      activity.
+
+                                      EEG spectral exponents as a non-invasive approximation of E:I balance
+                                      As hypothesized, our initial analysis of a general-­anaesthesia dataset confirmed that propofol leads to
+                                      steeper EEG spectra, while ketamine causes flattening (see Figure 1). Importantly, the spectral param-
+                                      eterization approach used here enabled us to separate changes in spectral exponents from other
+                                      prominent anaesthesia-­driven alterations such as boosted oscillatory power in the alpha-­beta range
+                                      (propofol) or decreased alpha frequency (ketamine). While these changes in oscillatory activity might
+
+
+Waschke et al. eLife 2021;0:e70068. DOI: https://​doi.​org/​10.​7554/​eLife.​70068                                                      10 of 25
+           Research article﻿﻿﻿﻿﻿                                                                                                   Neuroscience
+
+                                      capture anaesthesia-­related effects on connectivity and link to the loss of consciousness (Purdon
+                                      et al., 2013), the present study focused on changes in EEG spectral exponents with the goal of eval-
+                                      uating its sensitivity to changes in E:I balance. The observed increase of spectral exponents during
+                                      propofol anaesthesia is generally in line with previous results that relied on different measures and
+                                      methodologies (Colombo et al., 2019; Waschke et al., 2019). Increased spectral exponents under
+                                      propofol likely trace back to strengthened inhibition via increased activity at gamma-­Aminobutyric
+                                      acid receptors (GABAergic activity) and hence a reduced E:I balance as compared to quiet wake-
+                                      fulness (Concas et al., 1991; Franks, 2008). Furthermore, ketamine-­induced decreases of spectral
+                                      exponents likely depict the outcome of overall decreased inhibition that is caused by the blocking
+                                      of excitatory N-­methyl-­d-­aspartate (NMDA) receptors and an associated decrease in GABA release,
+                                      resulting in an increased E:I balance (Behrens et al., 2007; Deane et al., 2020; Franks, 2008).
+                                         Our results build on the findings of previous studies (Gao et al., 2017; Lendner et al., 2020;
+                                      Medel et al., 2020); replicate and validate these earlier results in non-­invasive recordings; and offer
+                                      crucial advancements by directly comparing the effect of two distinct anaesthetics on EEG spectral
+                                      exponents. Hence, EEG spectral exponents pose a non-­invasive approximation of intraindividual state
+                                      changes in E:I balance.
+                                         While the EEG spectral exponent as a remote, summary measure of brain electric activity can obvi-
+                                      ously not quantify local E:I in a given neural population, the non-­invasive approximation demonstrated
+                                      here enables inferences on global neural processes previously only accessible in animals and using
+                                      invasive methods. Future studies should use a larger sample to directly compare dose-­response rela-
+                                      tionships between GABA-­A agonists or antagonists (e.g., Flumanezil) and the EEG spectral exponent
+                                      as well as common oscillatory changes.
+                                         Next, we capitalized on the sensitivity of the EEG spectral exponent to broad changes in E:I by
+                                      investigating its ability to capture attention-­related fluctuations in cortical E:I balance in a dedicated
+                                      EEG experiment.
+
+
+                                      EEG spectral exponents track modality-specific, attention-induced
+                                      changes in E:I
+                                      While the EEG spectral exponent here proved sensitive to systemic, exogenously driven, drug-­induced
+                                      alterations in E:I, we also sought to test whether it can also be leveraged to detect non-­drug-­induced
+                                      but endogenous, attention-­related variations in E:I balance. Invasive animal work suggests that the
+                                      allocation of attentional resources should result in a topographically specific shift towards desynchro-
+                                      nized activity and an increased E:I ratio (Harris and Thiele, 2011; Kanashiro et al., 2017).
+                                          Here, we observed a topographically-­specific pattern of reduced EEG spectral exponents through
+                                      modality-­specific attention. As indexed by a significant interaction between region of interest and
+                                      attentional focus, visual attention led to a flattening of EEG spectra that was especially pronounced
+                                      over occipital EEG channels (Figure 3). The absence of a comparable effect for auditory attention
+                                      at central electrodes potentially traces back to the varying sensitivity of EEG recordings to different
+                                      cortical sources. Central electrodes capture auditory cortical activity but are positioned far away from
+                                      their dominant source ( Huotilainen et al., 1998; Stropahl et al., 2018). Occipital electrodes, however,
+                                      are sensitive to visual cortex activity and are directly positioned above it (Hagler et al., 2009). Further
+                                      exaggerated by the scaling of volume conduction with distance, this likely results in a reduced signal
+                                      to noise ratio for auditory compared to visual cortex activity (Piastra et al., 2020).
+                                          Despite these differences in the sensitivity of EEG signals, our results provide clear evidence for a
+                                      modality-­specific flattening of EEG spectra through the selective allocation of attentional resources.
+                                      This attention allocation likely surfaces as subtle changes in E:I balance (Börgers et al., 2005; Harris
+                                      and Thiele, 2011). Importantly, these results cannot be explained by observed attention-­dependent
+                                      differences in neural alpha power (8–12 Hz, Figure 3), which have been suggested to capture cortical
+                                      inhibition or idling states (Cooper et al., 2003; Pfurtscheller et al., 1996). The employed spectral
+                                      parameterization approach enabled to us to separate 1 /f like signals from oscillatory activity and
+                                      hence offered distinct estimates of spectral exponent and alpha power that would otherwise have
+                                      been conflated (Donoghue et al., 2020). By accounting for the shared variance of EEG spectral
+                                      exponents and alpha power while modelling the impact of modality-­specific attention, we further
+                                      controlled for a potential conflation of both and present evidence for their distinct involvement in the
+                                      allocation of attentional resources.
+
+
+Waschke et al. eLife 2021;0:e70068. DOI: https://​doi.​org/​10.​7554/​eLife.​70068                                                      11 of 25
+           Research article﻿﻿﻿﻿﻿                                                                                                   Neuroscience
+
+                                          How could attentional goals come to shape spectral exponents and alpha oscillations? Both
+                                      attention-­related changes in EEG activity might trace back to distinct functions of thalamo-­cortical
+                                      circuits. On the one hand, bursts of thalamic activity that project towards sensory cortical areas might
+                                      sculpt cortical excitability in an attention-­dependent manner by inhibiting irrelevant distracting infor-
+                                      mation (Klimesch et al., 2007; Saalmann and Kastner, 2011). On the other hand, tonic thalamic
+                                      activity likely drives cortical desynchronization via glutamatergic projections and, with attentional
+                                      focus, results in boosted representations of stimulus information within brain signals (Cohen and
+                                      Maunsell, 2011; Harris and Thiele, 2011; Sherman, 2001).
+                                          Our findings of separate attentional modulations of both, EEG spectral exponents and alpha
+                                      power, point towards the involvement of both thalamic modes in the realization of attentional states.
+                                      Recently, momentary trade-­offs between both modes of thalamic activity have been suggested to
+                                      give way to attention-­related modulations of alpha power and E:I balance, as captured by EEG spec-
+                                      tral exponents (Kosciessa et al., 2021). Here, task difficulty remained constant throughout the exper-
+                                      iment an fluctuations between both modes might not follow momentary demand (Kosciessa et al.,
+                                      2021; Pettine et al., 2021) but varying sensory-­cognitive resources.
+                                          Additionally, attention-­related modulations of both alpha power and EEG spectral exponents
+                                      appeared uncorrelated across individuals – further evidence that they reflect separate neural sources.
+                                      Future studies that combine a systemic manipulation of E:I (e.g., through GABAergic agonists) with
+                                      the investigation of attentional load in humans are needed to specify with greater detail how thalamic
+                                      activity modes drive alpha oscillations and EEG spectral exponents. Specifying potential demand- and
+                                      resource-­dependent trade-­offs between different modes of attention-­related modulations of cortical
+                                      activity and sensory processing will offer crucial insights into the neural basis of adaptive behaviour.
+
+
+                                      EEG spectral exponents track the 1/f features of sensory stimuli
+                                      Over and above the demonstrated anaesthesia- and attention-­related effects and their putative rela-
+                                      tion to E:I balance, we also examined if and how EEG spectral exponents contain information about
+                                      stimulus characteristics of incoming sensory information. This would reflect a separate neural mecha-
+                                      nism that the spectral exponent can come to reflect: A neural tracking of stimulus statistics.
+                                          For both modalities, the tracking of stimulus spectral exponents, based on single trials, repre-
+                                      sented a strong effect, as indicated by standardized effect size estimates (Cohen’s d > 0.79). This set
+                                      of results is especially striking given that conventional sensory-­evoked responses or estimates of low-­
+                                      frequency power showed no link with the spectral exponent of sensory stimuli (see Figure 4—figure
+                                      supplements 1 and 6). Furthermore, potential influences of single trial performance on stimulus
+                                      tracking were ruled out by a control analysis that accounted for single-­trial behavioural performance
+                                      and replicated the results summarized above (see Figure 4—figure supplement 7).
+                                          The neural tracking of stimulus spectra displayed distinct central and occipital topographies for
+                                      auditory and visual stimuli, respectively (Figure 4). Of course, current source density transforms of
+                                      sensor-­level EEG topographies as used here do not represent definitive evidence for specific cortical
+                                      sources. Yet, the spatial distinctiveness of both tracking patterns strongly suggests separate cortical
+                                      origins. Furthermore, the topographies of stimulus tracking strongly resemble those of sensory
+                                      processing in auditory and visual sensory cortical areas, respectively (Iemi et al., 2019; Waschke
+                                      et al., 2019).
+                                          These results are conceptually in line with findings from extracellular recordings in ferrets demon-
+                                      strating the tracking of different AM spectra along the auditory pathway (Garcia-­Lazaro et al., 2006;
+                                      Garcia-­Lazaro et al., 2011), and also extend previous work that analysed oscillatory human brain
+                                      activity during the presentation of 1 /f stimuli (Hermes et al., 2015; Teng et al., 2018). However, by
+                                      presenting first evidence for a linear relationship between 1/f-­like stimulus features and 1/f-­like EEG
+                                      activity in humans, our results argue for a sensory-­specific tracking of AM stimulus exponents within
+                                      sensory cortical areas at the level of single trials.
+                                          Of note, auditory stimulus tracking increased significantly when participants focused their attention
+                                      on auditory stimuli. A weaker if not statistically significant effect was discernible in the visual domain
+                                      (Figure 4B). Hence, the selective allocation of attentional resources yielded improved tracking of 1/f-­-
+                                      like sensory features. Due to too short, stimulus-­free inter-­trial intervals, we were unable to analyse
+                                      if the degree of attention-­induced reduction in EEG spectral exponents directly reflected the magni-
+                                      tude of stimulus tracking. Future research is needed to further investigate the precise link between
+
+
+Waschke et al. eLife 2021;0:e70068. DOI: https://​doi.​org/​10.​7554/​eLife.​70068                                                     12 of 25
+           Research article﻿﻿﻿﻿﻿                                                                                                   Neuroscience
+
+                                      individual averages of EEG spectral exponents, their attention-­related change, and the tracking of
+                                      environmental 1 /f distributed inputs.
+
+
+                                      Neural processes potentially driving 1/f stimulus tracking in the EEG
+                                      What might constitute the mechanism that, at the level of sensory neural ensembles, gives rise to
+                                      the observed link between sensory stimuli and the spectral shape of the EEG? First, it is important
+                                      to emphasise that the representation of stimulus spectra in the EEG does not trace back to an
+                                      alignment of true oscillatory neural activity and oscillatory stimulus features, commonly referred
+                                      to as ‘entrainment’ in the narrow sense (Obleser and Kayser, 2019) entrainment in the narrow
+                                      sense would be contingent on the presence of true endogenous oscillatory activity within recorded
+                                      EEG that progressively synchronizes its phase to the phase of exogenous stimulus oscillations.
+                                      Here, presented stimuli were stochastic in nature and without clear sinusoidal signals, preventing
+                                      narrow-­sense oscillatory entrainment from taking place. Neural tracking of the statistical properties
+                                      of random noise time-­series might emerge via the temporal alignment of high amplitude stimulus
+                                      periods with high amplitude neural activity periods, a mechanism similar to the one implied in the
+                                      generation of steady-­state evoked potentials (SSEPs; Norcia et al., 2015). SSEPs are commonly
+                                      studied by presenting rhythmic sensory input to participants which is assumed to evoked trains of
+                                      evoked responses at the frequency of presentation, resulting in peak in the EEG spectral at that
+                                      frequency. However, the stimuli and analysis approaches used in the current study suggest a mech-
+                                      anism of neural tracking that goes beyond common steady state responses to a single presentation
+                                      frequency.
+                                          First, phase and amplitude time-­courses of stimuli were dissimilar across trials, preventing phase-­
+                                      locked evoked activity, a hallmark of SSEP generation (Vialatte et al., 2010). Second, and unlike most
+                                      steady state experiments, the tracked stimulus information (AM spectral exponents) was not constant
+                                      across time but only accessible via temporal integration. Finally, we excluded EEG signals during the
+                                      first 600 ms after stimulus onset from all tracking analyses and additionally revealed a null-­effect of
+                                      stimulus spectral exponents on single trial evoked potentials. Hence, the observed neural tracking of
+                                      AM spectral exponents does not emerge via a neural adaptation to constant amplitude spectra or
+                                      trial-­wise differences in evoked responses.
+                                          Importantly, the temporal alignment of broadband sensory input with human brain activity has
+                                      been studied in the context of ‘neural tracking’ using multivariate linear models and might be able
+                                      to explain the link between stimulus and EEG spectral properties we observe (Lalor and Foxe, 2010;
+                                      Wöstmann et al., 2016). Here, a linear relationship between time-­courses of stimulus features and
+                                      neural responses is assumed to capture their temporal alignment, commonly referred to as ‘entrain-
+                                      ment in the broad sense’ (Obleser and Kayser, 2019).
+                                          As outlined above, we estimated auditory and visual TRFs to test whether forward modelling of
+                                      EEG data would result in EEG spectra that mimicked properties of stimulus spectra. However, auditory
+                                      TRFs were unreliable (see Figure 4—figure supplement 1). Visual TRFs on the other hand enabled
+                                      significant stimulus reconstruction and were used within a simplified proof-­of-­concept model to predict
+                                      EEG signals that indeed mimicked the spectral properties of stimuli (Figure 4—figure supplement 4).
+                                      The non-­predictiveness of auditory TRFs potentially traces back to an insufficient signal-­to-­noise ratio
+                                      and limited training data. In general, EEG spectral exponents might also capture the consequences
+                                      of non-­linear interactions between stimulus input and neural response by focusing on their spectral
+                                      representation across a wide frequency range. Such non-­linear links of stimulus and response are by
+                                      design inaccessible to TRF approaches that rely on the linear relationship of both time series.
+                                          Although spectral-­based approaches of neural stimulus tracking clearly displayed higher power in
+                                      context of the analysed dataset, we deem it probable that both approaches eventually capitalize on
+                                      the same aspect of central neural processing: the temporal alignment of high amplitude/salience stim-
+                                      ulus events with high amplitude neural activity. While this does not correspond to entrainment in the
+                                      narrow sense or SSVEP-­like superposition of oscillatory activity or ERPs, 1 /f AM spectra might evoke
+                                      trains of evoked responses with similar spectral exponents. Indeed, a simple proof-­of-­concept model
+                                      based on real stimulus data resulted in EEG spectra whose exponents were positively linked with the
+                                      exponents of stimuli (Figure 4—figure supplement 5). Hence, time- and spectrally based approaches
+                                      of stimulus tracking might indeed capture similar aspects of postsynaptic neural activity that align with
+                                      sensory input during early processing. Importantly, however, future studies are needed to further test
+
+
+Waschke et al. eLife 2021;0:e70068. DOI: https://​doi.​org/​10.​7554/​eLife.​70068                                                     13 of 25
+           Research article﻿﻿﻿﻿﻿                                                                                                     Neuroscience
+
+                                      the relationship between temporal neural tracking using TRF approaches and spectral tracking as put
+                                      forward in the current manuscript.
+
+
+                                      Neural stimulus tracking explains inter-individual differences in
+                                      performance
+                                      We used partial least squares to investigate the multivariate between-­subject relationship of neural
+                                      stimulus tracking to behavioural performance. While the statistical power of this between-­subject
+                                      analyses clearly is inferior to other analyses of the current manuscript, the resulting positive correla-
+                                      tions (non-­parametric) between stimulus tracking and performance cannot be explained by potential
+                                      outliers (see Figure 5). Importantly, this effect was confined to each modality; while individuals who
+                                      displayed high auditory tracking also displayed fast responses in auditory trials, they exhibited slower
+                                      and less accurate responses on visual trials. Furthermore, participants who showed strong tracking of
+                                      visual stimuli performed especially fast and accurate on visual but not auditory trials. This specificity
+                                      of behavioural benefits through stimulus spectral tracking to each modality argues against the idea
+                                      of attention-­dependent sensory filters that entail bi-­directional effects (i.e., auditory attention = visual
+                                      ignoring; Lakatos et al., 2013; Obleser and Kayser, 2019).
+                                          The sample size of N = 24 is modest (although it does not stand out as small when compared with
+                                      usual practices of the field), and we have employed non-­parametric correlations combined with a
+                                      two-­stage permutation approach to not rely on unwarranted assumptions. Nevertheless, data from a
+                                      larger cohort of individuals would be ideal to test this between-­subject relationship, better estimate
+                                      its effect size, and test the generalizability of observed neuro-­behavioural correlations. Furthermore,
+                                      introducing within-­subject manipulations of difficulty in a comparable design might allow for the inves-
+                                      tigation of within-­subject effects of neural stimulus tracking on perceptual performance.
+                                          Of note, the topography of the between-­subject neuro-­behavioural correlations does not display
+                                      peaks at the central or occipital regions that were found to show significant stimulus tracking.
+                                      However, a difference between both topographies is plausible for at least two reasons. First, the
+                                      sensory stimulus tracking topographies represent fixed effects, by definition minimizing between-­
+                                      subject variance. In contrast, the between subject correlation of stimulus tracking and performance
+                                      seeks to maximise between-­subject variance, increasing the probability that a non-­identical topog-
+                                      raphy may be found. Second, although stimulus exponents are significantly tracked at sensor locations
+                                      that point to early sensory cortices, our multisensory task required more abstract, high-­level repre-
+                                      sentations of sensory input for accurate performance. Indeed, the fronto-­central topography of the
+                                      between subject correlation is suggestive of sources in frontal cortex, which have been shown to track
+                                      multi-­sensory information (Ghazanfar and Schroeder, 2006; Senkowski et al., 2007). Furthermore,
+                                      prefrontal cortex activity that gives rise to highly similar frontal topographies (Figure 5) has been
+                                      found to represent information about the frequency content of auditory, visual, and somatosensory
+                                      stimuli (Spitzer and Blankenburg, 2012). Thus, the positive link between neural stimulus tracking and
+                                      performance at fronto-­central electrodes points to the behavioural relevance of higher-­level stimulus
+                                      features represented in a supramodal fashion.
+
+
+                                      Limitations and next steps
+                                      First, attention-­dependent changes in EEG spectral exponents might trace back to altered sensory-­
+                                      evoked responses. We argue that such a link is unlikely since differences in evoked responses were
+                                      limited to the visual domain, occipital electrodes, and an early time-­window (80–150 ms post noise
+                                      onset, see Figure 3—figure supplement 1) that was well detached from the time-­window used to
+                                      extract single trial EEG spectra (starting at 600 ms post noise onset).
+                                          Additionally, TRF-­based models of EEG rather speak to a steepening of spectra via increases
+                                      of sensory processing that accompany attentional focus, contrary to the observed decreases (see
+                                      Figure 4—figure supplement 5). However, this does not rule out entirely a remaining conflation of
+                                      selective-­attention effects and sensory-­processing signatures in the EEG spectral component, as no
+                                      trials without sensory input were included. Although sensory input was comparable across different
+                                      attention conditions (auditory and visual stimuli simultaneously), future studies are needed to further
+                                      specify the link between modality-­specific attention and EEG spectral exponents in the absence of
+                                      sensory input.
+
+
+Waschke et al. eLife 2021;0:e70068. DOI: https://​doi.​org/​10.​7554/​eLife.​70068                                                       14 of 25
+           Research article﻿﻿﻿﻿﻿                                                                                                  Neuroscience
+
+                                         Second, one reason for the difference in attentional improvement of stimulus tracking between
+                                      modalities might lie in the difficulty of the task. Although auditory and visual difficulty were closely
+                                      matched, we found significantly lower performance for auditory compared to visual trials (see
+                                      Figure 2). Although we deem it unlikely that the observed difference of 3 % in accuracy (70% vs. 73%)
+                                      might be indicative of a meaningful difference in performance, we cannot rule out the possibility that
+                                      participants needed more cognitive resources to perform the auditory task and neurally track stimulus
+                                      spectra. Due to these increased demands, the effects of selective attention might have been able to
+                                      amplify stimulus tracking more strongly as compared to the potentially less demanding visual condi-
+                                      tion. Future studies should investigate the role of parametric task demands for stimulus tracking, and
+                                      attentional improvements thereof, by additionally recording fluctuations in pupil size during constant
+                                      light conditions as a proxy measure of demand-­related fluctuations in arousal (Yerkes and Dodson,
+                                      1908; Zekveld et al., 2010).
+
+
+                                      Conclusion
+                                      The present data show that the EEG spectral exponent represents a non-­invasive approximation of
+                                      intra-­individual variations in states of E:I balance – may these E:I states be driven globally (here,
+                                      by central-­acting anaesthetics) or more focally by re-­allocation of selective attention. In addition to
+                                      these links between E:I and EEG spectral exponents, we highlight the sensitivity of the EEG spectral
+                                      exponent to aperiodic, 1/f-­like stimulus features simultaneously in two sensory modalities and in rela-
+                                      tion to behavioural outcomes. These findings pose a tightening link from invasive non-­human animal
+                                      physiology to human cognitive neuroscience. They set the stage for a new line of experiments, using
+                                      non-­invasive approximations of aperiodic neural activity to study intra-­individual variations in brain
+                                      dynamics and their role in sensory processing and behaviour.
+
+
+
+                                      Materials and methods
+                                      Pre-processing and analysis of EEG data under different anaesthetics
+                                      To test the effect of different central anaesthetics on 1 /f EEG activity, we analysed a previously
+                                      published openly available dataset (Sarasso et al., 2015). Sarasso and colleagues recorded the EEG
+                                      of healthy individuals during quiet wakefulness and after the administration of different commonly
+                                      used central anaesthetics including propofol and ketamine. Details regarding the recording protocol
+                                      can be found in the original study and a recently published re-­analysis (Colombo et al., 2019; Sarasso
+                                      et al., 2015). We analysed EEG (60 channels) recordings from 10 participants who either received
+                                      propofol or ketamine infusion (5/5). EEG data were re-­referenced to the average of all electrodes,
+                                      down-­sampled to 1000 Hz, and filtered using an acausal finite impulse response bandpass filter (0.3–
+                                      100 Hz, order 127). Next, to increase the number of samples per condition, recordings were split up
+                                      into 5 s epochs. Since the duration of recordings varied between participants, this resulted in different
+                                      numbers of epochs per anaesthetic and participant (propofol: 98 ± 88 epochs; ketamine: 69 ± 29
+                                      epochs). The power spectrum of each epoch and electrode between 1 and 100 Hz (0.25 Hz resolution)
+                                      was estimated using the Welch method (pwelch function). The spectral parameterization algorithm
+                                      (version 1.0.0; Donoghue et al., 2020) was used to parameterize neural power spectra. Settings for
+                                      the algorithm were set as: peak width limits: [1 – 8]; max number of peaks: 8; minimum peak height:
+                                      0.05; peak threshold: 2.0; and aperiodic mode: ‘fixed’. Power spectra were parameterized across the
+                                      frequency range 3–55 Hz.
+                                          To statistically compare EEG spectral exponents between quiet wakefulness (resting state) and
+                                      anaesthesia despite the low number of participants (four per anaesthesia condition), we focused on
+                                      five central electrodes (see inset in Figure 1) and employed a permutation-­based approach. After
+                                      comparing average spectral exponents of resting state and anaesthesia recordings using two sepa-
+                                      rate paired t-­tests, we permuted condition labels (rest vs. anaesthesia) and repeated the statistical
+                                      comparison 1,000 times. Hence, the percentage of comparisons that exceed the observed t-­value
+                                      represents an empirically defined p-­value. Note that spectra were normalized before visualization
+                                      (Figure 1) and non-­normalized power spectra can be found in the supplements (Figure 1—figure
+                                      supplement 1).
+
+
+Waschke et al. eLife 2021;0:e70068. DOI: https://​doi.​org/​10.​7554/​eLife.​70068                                                    15 of 25
+           Research article﻿﻿﻿﻿﻿                                                                                                   Neuroscience
+
+                                      EEG spectral exponents during a multisensory detection task
+                                      To investigate the dynamics of 1 /f EEG activity during varying selective attention and the processing
+                                      of sensory stimuli with distinct 1 /f features, we recorded EEG from 25 healthy undergraduate students
+                                      (21 ± 3 years old, 10 male) while they performed a challenging multisensory detection task. All partici-
+                                      pants gave written informed consent, reported normal hearing and had normal or corrected to normal
+                                      vision. All experimental procedures were approved by the institutional review board of the University
+                                      of California, San Diego, Human Research Protections Program. Due to below-­chance level perfor-
+                                      mance, one participant had to be excluded from all further analyses.
+
+                                      Task design and experimental procedure
+                                      The novel multisensory design used in the current study required participants to focus their atten-
+                                      tion to one modality of concurrently presented auditory and visual noise stimuli to detect brief sinu-
+                                      soidal amplitude variations of the presented noise (Figure 2A). Participants were asked to press the
+                                      spacebar as fast and accurately as possible whenever they detected such a sinusoidal AM (target) in
+                                      the currently attended sensory domain. The experiment was divided into 12 blocks of 36 trials (432
+                                      trials total). At the beginning of each block participants were instructed to detect targets embedded
+                                      in either auditory or visual noise stimuli. The to be attended modality alternated from block to block
+                                      and was randomized across participants for the first block. Prior to each trial, the central white fixation
+                                      cross changed its colour to green and back to white to indicate the start of the next trial. After 500 ms
+                                      the presentation of noise in both modalities started simultaneously. Trials lasted between 4 and 4.5 s,
+                                      ended with the central fixation cross reappearing on the screen, and were separated by silent inter-­
+                                      trial intervals (uniformly sampled between 2 and 3.25 s). After each experimental block, participants
+                                      received feedback in the form of a percentage correct score and were asked to take a break of at least
+                                      1 min before continuing. Participants were seated in a quiet room in front of a computer screen. The
+                                      experiment, including EEG preparation, lasted approximately 2.5 hr.
+                                          To ensure that the task was challenging but executable for all participants to a comparable degree,
+                                      we combined training with an adaptive tracking procedure. In detail, participants performed four
+                                      practice trials of each modality during which target stimuli were clearly detectable. Subsequently,
+                                      participants performed 12 blocks of 36 trials each during which difficulty was adjusted by changing
+                                      the modulation depth of presented targets to keep performance constantly around 70 % correct.
+
+                                      Stimulus generation
+                                      Auditory and visual stimuli of different AM spectra were built in three steps: First, 30 s segments of
+                                      white noise (sampling frequency 44.1 kHz) were generated and high-­pass filtered at 200 Hz. Second,
+                                      four random time-­series of the same duration but differing 1/fχ exponent (χ = 0, 1, 2, or 3) were
+                                      generated using an inverse Fourier transform and lowpass filtered at 100 Hz. Finally, separate multi-
+                                      plication of the white noise carrier with the modulators of different spectral exponents resulted in four
+                                      signals that only varied in their AM but not in their long-­term frequency spectra (see Figure 2B). The
+                                      same noise was used for auditory and visual stimuli after root mean square normalization (auditory) or
+                                      down-­sampling to 85 Hz and scaling between 0.5 and 1 (visual). Noise stimuli presented during the
+                                      experiment were cut out from the 30 s long time-­series. Importantly, the AM spectra of cut out noise
+                                      snippets do not necessarily overlap with the AM spectra of the longer time-­series they were cut from.
+                                      This difference between global and local spectra resulted in a wide distribution of AM spectra that
+                                      were presented throughout the experiment. AM exponents were uncorrelated between modalities
+                                      across trials. Auditory noise was presented as amplitude modulated white noise over headphones
+                                      whereas visual noise was shown as luminance variations of a visually presented disk. Targets consisted
+                                      of short sinusoidal AMs (6–7.5 Hz, 400 ms) and modulation depth was varied throughout the exper-
+                                      iment to keep performance around 70 % correct. All stimuli were generated using custom Matlab
+                                      code. Auditory stimuli were presented over headphones (Sennheiser using a low-­latency audio sound-
+                                      card (Native Instruments)). Visual stimuli were presented on a computer screen (85 Hz refresh rate).
+                                      Both auditory and visual stimuli were presented using MATLAB and Psychophysics toolbox (Brainard,
+                                      1997). To later analyse the relationship between EEG activity, behaviour and the AM spectra of
+                                      presented stimuli, single trial stimulus spectra were extracted (1–30 Hz, 0.1 Hz resolution, pwelch in
+                                      MATLAB) and parameterized to fit 1 /f exponents (Donoghue et al., 2020). Settings for the algorithm
+                                      were set as: peak width limits: [0.5–12]; max number of peaks: infinite; minimum peak height: 0; peak
+
+
+Waschke et al. eLife 2021;0:e70068. DOI: https://​doi.​org/​10.​7554/​eLife.​70068                                                     16 of 25
+           Research article﻿﻿﻿﻿﻿                                                                                                      Neuroscience
+
+                                      threshold: 2.0; and aperiodic mode: ‘fixed’. Power spectra were parameterized across the frequency
+                                      range 1–25 Hz.
+
+
+                                      EEG recording and pre-processing
+                                      64-­channel EEG was recorded at a sampling rate of 1000 Hz using the brainamp and the actichamp
+                                      extension box (active electrodes; Brainproducts). Artifacts representing heartbeat, movement, eye
+                                      blinks or saccades and channel noise were removed using independent component analysis based on
+                                      functions from the fieldtrip and EEGlab toolboxes (Delorme and Makeig, 2004; Oostenveld et al.,
+                                      2011). Components were rejected based on power spectra, time-­series, topography and dipole fit.
+                                      Continuous EEG signals were referenced to the average of all channels and filtered between 0.05 and
+                                      100 Hz (acausal FIR filter, order 207). Data were segmented into trials between –1 and 5 s relative to
+                                      trial start (noise onset) and baseline corrected to the average of 1 s prior to trial start. Trials containing
+                                      artifacts were removed based on visual inspection (5 ± 7 trials rejected). EEG time-­series were trans-
+                                      formed to scalp current densities using default settings of the fieldtrip toolbox (ft_scalpcurrentdensity).
+                                      Single trial power spectra between 1 and 100 Hz (0.5 Hz resolution) were calculated using the welch
+                                      method (Welch, 1967). To minimize the impact of early sensory-­evoked potentials, these spectra were
+                                      based on the EEG signal between 600 ms after noise stimulus onset and the appearance of a target
+                                      sound. Trials during which the target appeared within 500 ms after trial start were excluded (1.5% ±
+                                      0.3% of trials). Furthermore, mirrored versions of single trial data were appended to the beginning
+                                      and end of each trial before calculating spectra, effectively tripling the number of samples while not
+                                      introducing new information (i.e., ‘mirror padding’). To approximate EEG activity in a state of awake
+                                      rest despite the absence of a dedicated resting state recording, we calculated spectra based on the
+                                      500 ms before the fixation cross changed its colour, signalling the start of the next trial (same settings
+                                      as above). These single trial ‘resting-­state’ spectra were averaged to reveal one resting state spectrum
+                                      per participant and electrode. To estimate 1 /f spectral exponents of EEG activity as well as oscilla-
+                                      tory activity, single trial and average resting state spectra were fed into the spectral parameterization
+                                      algorithm (Donoghue et al., 2020) and exponents were fit between 3 and 55 Hz using Python version
+                                      3.7. Trials where fits explained less than 20 % of variance in EEG spectra were excluded from all
+                                      further analyses (0.4 % ± 0.6 % of trials). Note that single trial parameterization provided good fits in
+                                      all subjects and at all electrodes. Figure 4—figure supplement 2 provides an overview of fit statistics
+                                      and examples of two representative single trial fits. To control for the influence of alpha-­oscillations
+                                      (8–12 Hz), we extracted single-­trial, single-­electrode power estimates from spectral parameterization
+                                      results if an oscillation was detected within the alpha frequency range (see clear alpha-­range peak in
+                                      Fig. S4). For trials where this was not the case, spectral power was averaged between 8 and 12 Hz as
+                                      a substitute.
+
+
+                                      Statistical analysis
+                                      Attention tracking
+                                      To test whether the allocation of attentional resources to one sensory domain is accompanied by
+                                      a selective flattening of the EEG power spectrum over related sensory areas, we followed a two-­
+                                      step approach. First, we used multiple linear regression to control single trial, single electrode EEG
+                                      spectral exponents for a number of covariates. Specifically, and for every participant, we controlled
+                                      EEG spectral exponents for the influence of auditory stimulus exponents, visual stimulus exponents,
+                                      alpha power, and trial number. Next, we averaged the residuals per electrode and attention condition
+                                      (auditory vs. visual attention) across trials, resulting in 2 × 64 EEG spectral exponent estimates per
+                                      participant. The topographical pattern of the average difference between auditory and visual atten-
+                                      tion EEG spectral exponents is visualized in Figure 3A. Following our hypothesis of sensory specific,
+                                      attention-­related flattening of EEG spectra, we averaged EEG spectral exponent residuals across a
+                                      set of fronto-­central (FC1, FC2, Fz, C1, C2, Cz) and parieto-­occipital (P03, PO4, POz, O1, O2, Oz)
+                                      electrodes to contrast activity from auditory and visual sensory areas, respectively. We modelled EEG
+                                      spectral exponent as a function of ROI (central vs. occipital), attentional focus (auditory vs. visual) and
+                                      their interaction, including a random intercepts and random slopes for all predictors within a linear
+                                      mixed model (fitlme in MATLAB). Subsequently, analysis of variance (ANOVA) was used to statistically
+                                      evaluate the main effect of attentional focus as well as the interaction of attentional focus and ROI.
+                                      Note that attentional focus only varied between blocks of 36 trials, in contrast to stimulus exponents
+
+
+Waschke et al. eLife 2021;0:e70068. DOI: https://​doi.​org/​10.​7554/​eLife.​70068                                                        17 of 25
+           Research article﻿﻿﻿﻿﻿                                                                                                  Neuroscience
+
+                                      which varied on a trial-­wise basis. Hence, a single-­trial modelling approach as described below for
+                                      stimulus tracking is not warranted here as it would artificially increase statistical power. Furthermore,
+                                      such an approach would have complicated the statistical evaluation of the hypothesized interaction
+                                      of ROI with attentional focus.
+                                         As an additional control analysis, we tested the subject- and electrode-­wise differences of EEG
+                                      spectral exponents between auditory and visual attention against zero using a cluster-­based permu-
+                                      tation approach (Maris and Oostenveld, 2007). Finally, we used paired t-­tests to compare attention
+                                      effects between ROIs and resolve the interaction effect.
+
+
+                                      Stimulus tracking
+                                      To test the link between EEG spectral exponents and AM spectral exponents in the auditory and
+                                      visual domain on the level of single trials, we used single-­electrode linear mixed effect models.
+                                      Model fitting was performed iteratively and hypothesis-­driven, starting with an intercept only
+                                      model and gradually increasing model complexity to find the best fitting model (Tune et al., 2018;
+                                      Waschke et al., 2019). After every newly added fixed effect, model fits were compared using
+                                      maximum likelihood estimation. Once the final set of fixed effects was determined, a comparable
+                                      procedure was used for random effects. All continuous variables were z-­scored across partici-
+                                      pants (but within electrodes) before entering models, rendering the regression coefficients β direct
+                                      measures of effect size. The winning model included fixed effects for auditory stimulus exponents,
+                                      visual stimulus exponents, attentional focus, trial number and resting state EEG spectral expo-
+                                      nent (between subject factor) as well as a random intercept for all predictors and random slopes
+                                      for attentional focus (see Supplementary files 1 and 2). To additionally test the role of selective
+                                      attention for the tracking of the presented sensory stimuli, we modelled separate interactions
+                                      between auditory as well as visual stimulus exponents with attention, respectively. As models were
+                                      fit for single electrodes (64 models), we corrected the resulting p-­values for multiple comparisons
+                                      by adjusting the family-­wise error rate using the Bonferroni-­Holm correction (Groppe et al., 2011;
+                                      Holm, 1979).
+                                          To arrive at single subject estimates of stimulus tracking, we chose a stepwise regression approach
+                                      since including random slopes for auditory or visual stimulus exponents within the final mixed models
+                                      did not improve model fit but led to convergence issues due to model complexity. Hence, on the level
+                                      of single participants and electrodes, we regressed EEG spectral exponents on attentional focus, trial
+                                      number, and stimulus exponents of one modality (e.g., visual). The z-­scored residuals of this multiple
+                                      regression were used in a second step where they were regressed on the z-­scored stimulus exponent
+                                      of the remaining sensory domain (e.g., auditory). The resulting beta coefficients were averaged across
+                                      the electrodes that showed significant stimulus tracking within the mixed model approach, repre-
+                                      senting single subject estimates of stimulus tracking (see Figure 3). By limiting data to trials from
+                                      one attention condition, single subject estimates of stimulus tracking for different targets of selective
+                                      attention were calculated following a similar approach.
+
+
+                                      Model comparisons
+                                      To compare the reported tracking of stimulus exponents in EEG spectral exponents with other estab-
+                                      lished spectral measures of EEG activity and estimate the specificity of the reported effects, we
+                                      performed formal model comparisons. To this end, we inverted all models and instead of modelling
+                                      EEG spectral exponents used auditory or visual stimulus exponents as dependent variables. Predic-
+                                      tors were identical to the previously reported models (see Supplementary files 1 and 2 for details)
+                                      but additionally included either single trial estimates of alpha power (8–12 Hz), low-­frequency power
+                                      (1–5 Hz), or EEG spectral exponents. Note that alpha power estimates were extracted using the same
+                                      spectral parameterization approach that was used to estimate spectral exponents. Trials without a
+                                      detected oscillation in the alpha range were excluded from all models to render likelihood compari-
+                                      sons interpretable (11.2% ± 3.4 % of trials excluded). Since oscillations were only seldomly detected in
+                                      the low-­frequency range, we instead used single trial power averaged across this range as a predictor.
+                                      For each electrode, 4 likelihood ratio tests were performed, one for each stimulus modality and one
+                                      for each predictor (low-­frequency or alpha power), always testing against the respective EEG spectral
+                                      exponent-­based model.
+
+
+Waschke et al. eLife 2021;0:e70068. DOI: https://​doi.​org/​10.​7554/​eLife.​70068                                                    18 of 25
+           Research article﻿﻿﻿﻿﻿                                                                                                                  Neuroscience
+
+                                      Temporal response functions
+                                      To explore an alternative model of stimulus tracking that operates in the time-­domain, we estimated
+                                      multivariate temporal response functions (mTRFs) of EEG recordings to continuous auditory and visual
+                                      sensory input. Here, we used the amplitude envelope onsets of auditory as well as visual stimulus
+                                      time-­courses to estimate TRFs. To this end, we filtered the absolute values of their analytic signals
+                                      below 20 Hz, calculated the first derivative and applied half-­wave rectification, down-­sampling to
+                                      250 Hz, and trial-­segmentation, following common standards in the field (Crosse et al., 2016; Fiedler
+                                      et al., 2019). EEG data were down-­sampled to 250 Hz and cut into trial segments. EEG and stimulus
+                                      data from all trials were used to train forward or backward multivariate linear models using ridge
+                                      regression and a set of different regularization parameters (10–3–103) as implemented in the mTRF
+                                      toolbox (Crosse et al., 2016).
+                                         The forward model approach resulted in auditory and visual response functions per electrode and
+                                      subject (see Figure 4—figure supplement 3). Next, using backward models and leave-­one-­subject-­out
+                                      cross-­validation, we reconstructed stimulus time-­courses based on response functions and recorded
+                                      EEG. To this end, response functions and model constants were averaged across all but one left-­out
+                                      subject after which these TRFs and EEG data from the hold-­out subject were used to reconstruct
+                                      stimulus time-­courses. Reconstructed and observed stimuli were correlated on a single trial basis. For
+                                      each participant, we separately tested the across-­trial distributions of correlations against zero using
+                                      one sample t-­tests (see Figure 4—figure supplement 4).
+                                         Given non-­significant stimulus reconstruction of auditory backward models, we could not defi-
+                                      nitely conclude that phase locking explains the mapping of EEG and stimulus spectra we report. To
+                                      nevertheless test this hypothesis at least on a conceptual level, we decided to base the prediction
+                                      of EEG data on a canonical response function (grand average visual TRF) instead of subject- and
+                                      electrode-­wise TRFs. Hence, we predicted one channel EEG data solely based on one canonical TRF
+                                      per attention condition and trial-­wise stimulus time-­courses of both modalities. To extract estimates of
+                                      simulated EEG spectral exponents, we applied the same approach outlined above for real EEG data.
+                                      The results of this simplistic model were evaluated using a linear model that included main effects for
+                                      stimulus exponent (four bins of equal size) and attention (auditory/ visual) and their interaction.
+
+
+                                      Neuro-behavioural correlation
+                                      To investigate whether inter-­individual differences in neural stimulus tracking relate to inter-­individual
+                                      differences in performance, we analysed correlations between single subject estimates of stimulus
+                                      tracking and different metrics of behavioural performance using a multivariate PLS approach (Krishnan
+                                      et al., 2011; McIntosh et al., 1996). In brief, so-­called ‘behavioural PLS’ begins by calculating a
+                                      between-­subject correlation matrix linking brain activity at each electrode with behavioural measures
+                                      of interest. The size of this rank correlation matrix is determined by the number of electrodes, brain
+                                      variables and behavioural variables [size = (Nelectrodes× Nbrain variables)× Nbehavioural variables]. In the present study,
+                                      we used two brain variables with 64 electrodes each (auditory and visual tracking betas) and four
+                                      behavioural variables (auditory and visual accuracy and response speed). Next, this correlation matrix
+                                      is decomposed using singular value decomposition (SVD), which results in Nbrainvar × Nbehavvar latent
+                                      variables (eight in our case).
+                                          This approach produces two crucial outputs: (1) A singular value for every latent variable, repre-
+                                      senting the proportion of cross-­block covariance accounted for by that latent variable, and; (2) a
+                                      pattern of weights (n = number of electrodes) or saliencies representing the correlation strength
+                                      between stimulus tracking and the used behavioural measures. The multiplication (dot product) of
+                                      these weights with electrode-­wise tracking estimates yields so-­called ‘brain scores’, which here reflect
+                                      the between-­subject relationship of stimulus tracking and performance where positive brain scores
+                                      indicate that individuals with stronger tracking display better performance. Statistical significance of
+                                      brain scores and latent variables was tested through permutations of behavioural measures across
+                                      individuals (5,000 permutations). Additionally, the robustness of weights (saliencies) was estimated
+                                      using a bootstrap procedure (5,000 bootstraps, with replacement). The division of each weight by the
+                                      corresponding bootstrapped standard error yields bootstrap ratios, which estimate the robustness
+                                      of observed effects on an electrode-­wise basis. Bootstrap ratios can be interpreted as a pseudo-­Z
+                                      metric. Crucially however, because multivariate PLS is run in a single mathematical step that includes
+                                      (and weights the importance of) all elements of the brain-­behaviour matrix, multiple comparisons
+
+
+Waschke et al. eLife 2021;0:e70068. DOI: https://​doi.​org/​10.​7554/​eLife.​70068                                                                     19 of 25
+           Research article﻿﻿﻿﻿﻿                                                                                                     Neuroscience
+
+                                      correction is neither typical nor required (McIntosh et al., 1996). Furthermore, bootstraps were used
+                                      to estimate 95 % CIs for observed neuro-­behavioural correlations.
+                                          Of note, behavioural performance metrics were calculated separately for auditory and visual
+                                      attention trials. Since difficulty was adaptively adjusted throughout the experiment, leading to vastly
+                                      different target modulation depths across participants, we controlled auditory and visual accuracy
+                                      for the final modulation depth of the respective domain and used the residuals as a measure of
+                                      performance. To furthermore exclude influences of learning and exhaustion of response speed (reac-
+                                      tion time–1) we controlled single trial response times for trial number and used averaged residuals
+                                      as subject-­wise indicators of response speed. Note that such an approach is especially warranted
+                                      since we were specifically interested in between-­subject relationships and hence the association of
+                                      correlation matrices between neural tracking and performance. In accordance with such a reasoning,
+                                      and to prevent outliers in our small sample to obscure results, all PLS analysis were performed using
+                                      spearman correlation.
+
+
+                                      Control analyses
+                                      To test the impact of attentional focus and AM stimulus spectra on sensory evoked activity, which
+                                      might potentially confound differences in EEG spectral exponents, we compared ERPs after noise
+                                      onset. First, we compared noise onset ERPs between auditory and visual attention using a series
+                                      of paired t-­tests, separately for electrodes Cz and Oz. We corrected for multiple comparisons by
+                                      adjusting p-­values for the false discovery rate (Benjamini and Hochberg, 1995). Next, on the level
+                                      of subjects, voltage values were correlated with stimulus spectral exponents (separately for audi-
+                                      tory and visual stimuli) across trials, per electrode, time-­point and frequency (ft_statfun_correlationT
+                                      in fieldtrip). On the second level, the resulting t-­value time-­series were tested against zero using
+                                      a cluster-­based permutation approach (Maris and Oostenveld, 2007), separately for auditory and
+                                      visual stimuli. Finally, to rule out task difficulty as a potential confound of stimulus tracking, we re-­ran
+                                      stimulus tracking mixed models including a main effect of single trial performance (correct vs. incor-
+                                      rect) as well as interactions between single trial performance and auditory and visual stimulus spectral
+                                      exponents, respectively, to control stimulus tracking for performance and difficulty.
+
+
+                                      Acknowledgements
+                                      LW and DDG are supported by an Emmy Noether Programme grant from the German Research
+                                      Foundation (to DDG), and by the Max Planck UCL Centre for Computational Psychiatry and Ageing
+                                      Research. LW was supported by a G.-A. Lienert fellowship. BV is supported by the Whitehall Foun-
+                                      dation Grant 2017-­12-­73, the National Science Foundation Grant BCS-­1736028 and the National
+                                      Institute of General Medical Sciences Grant R01GM134363-­01. JO is supported by the European
+                                      Research Council (ERC-­CoG-­2014–646696).
+
+
+
+                                      Additional information
+
+                                      Competing interests
+                                      Jonas Obleser: Reviewing Editor for eLife. The other authors declare that no competing interests
+                                      exist.
+
+                                      Funding
+                                      Funder                       Grant reference number   Author
+
+                                      Deutsche                     Emmy Noether             Leonhard Waschke
+                                      Forschungsgemeinschaft       Programme                Douglas D Garrett
+
+                                      H2020 European Research ERC-CoG-2014-646696           Jonas Obleser
+                                      Council
+
+                                      Max Planck UCL Centre for                             Leonhard Waschke
+                                      Computational Psychiatry                              Douglas D Garrett
+                                      and Ageing Research
+
+
+
+Waschke et al. eLife 2021;0:e70068. DOI: https://​doi.​org/​10.​7554/​eLife.​70068                                                        20 of 25
+           Research article﻿﻿﻿﻿﻿                                                                                                              Neuroscience
+
+                                      Funder                        Grant reference number     Author
+
+                                      Whitehall Foundation          2017-12-73                 Bradley Voytek
+
+                                      National Science              BCS-1736028                Bradley Voytek
+                                      Foundation
+
+                                      National Institute of         R01GM134363-01             Bradley Voytek
+                                      General Medical Sciences
+
+                                      The funders had no role in study design, data collection and interpretation, or the
+                                      decision to submit the work for publication.
+
+
+                                      Author contributions
+                                      Leonhard Waschke, Conceptualization, Data curation, Formal analysis, Investigation, Methodology,
+                                      Software, Visualization, Writing – original draft, Writing – review and editing; Thomas Donoghue,
+                                      Formal analysis, Methodology, Software, Writing – review and editing; Lorenz Fiedler, Formal anal-
+                                      ysis, Software, Writing – review and editing; Sydney Smith, Data curation, Investigation, Project
+                                      administration; Douglas D Garrett, Formal analysis, Investigation, Visualization, Writing – review
+                                      and editing; Bradley Voytek, Conceptualization, Investigation, Methodology, Resources, Software,
+                                      Supervision, Writing – original draft, Writing – review and editing; Jonas Obleser, Conceptualiza-
+                                      tion, Investigation, Methodology, Resources, Supervision, Writing – original draft, Writing – review
+                                      and editing
+
+                                      Author ORCIDs
+                                      Leonhard Waschke ‍ ‍http://​orcid.​org/​0000-​0002-​1248-​9259
+                                      Thomas Donoghue ‍ ‍http://​orcid.​org/​0000-​0001-​5911-​0472
+                                      Lorenz Fiedler ‍ ‍http://​orcid.​org/​0000-​0002-​7892-​6917
+                                      Douglas D Garrett ‍ ‍http://​orcid.​org/​0000-​0002-​0629-​7672
+                                      Bradley Voytek ‍ ‍http://​orcid.​org/​0000-​0003-​1640-​2525
+                                      Jonas Obleser ‍ ‍http://​orcid.​org/​0000-​0002-​7619-​0459
+
+                                      Ethics
+                                      Human subjects: All participants gave written informed consent, reported normal hearing and had
+                                      normal or corrected to normal vision. All experimental procedures were approved by the institutional
+                                      review board of the University of California, San Diego, Human Research Protections Program (UCSD
+                                      IRB Protocol #150834. ).
+
+                                      Decision letter and Author response
+                                      Decision letter https://​doi.​org/​10.​7554/​eLife.​70068.​sa1
+                                      Author response https://​doi.​org/​10.​7554/​eLife.​70068.​sa2
+
+
+
+                                      Additional files
+                                      Supplementary files
+                                      •  Transparent reporting form
+                                      •  Supplementary file 1. Stimulus tracking model electrode Cz.
+                                      •  Supplementary file 2. Stimulus tracking model electrode Oz.
+
+                                      Data availability
+                                      Data and code has been deposited on OSF and is available via https://​osf.​io/​wyzrg/.
+
+                                      The following dataset was generated:
+
+                                      Author(s)              Year        Dataset title                Dataset URL                Database and Identifier
+
+                                      Waschke L,             2021        MAVIS EEG data               https://​osf.​io/​wyzrg/   Open Science Framework,
+                                      Donoghue T, Fiedler                                                                        10.17605/OSF.IO/WYZRG
+                                      L, Smith S, Garrett
+                                      DD, Voytek B,
+                                      Obleser J
+
+
+
+
+Waschke et al. eLife 2021;0:e70068. DOI: https://​doi.​org/​10.​7554/​eLife.​70068                                                                21 of 25
+           Research article﻿﻿﻿﻿﻿                                                                                                                  Neuroscience
+
+                                      The following previously published datasets were used:
+
+                                      Author(s)               Year        Dataset title                  Dataset URL              Database and Identifier
+
+                                      Massimini M, Laureys 2017           Rest EEG recordings in         https://​zenodo.​org/​   Zenodo, 10.5281/
+                                      S                                   healthy subjects during        record/​806176#.​        zenodo.806176
+                                                                          wakefulness, sleep and         YJ58gS8euL4
+                                                                          anesthesia with ketamine,
+                                                                          propofol, and xenon
+
+
+
+
+                                      References
+                                      Attias H, Schreiner CE. 1997. Temporal Low-­Order Statistics of Natural Sounds. MIT Press.
+                                      Behrens MM, Ali SS, Dao DN, Lucero J, Shekhtman G, Quick KL, Dugan LL. 2007. Ketamine-­Induced Loss of
+                                        Phenotype of Fast-­Spiking Interneurons Is Mediated by NADPH-­Oxidase. Science 318: 1148045. DOI: https://​
+                                        doi.​org/​10.​1126/​science.​1148045, PMID: 18063801
+                                      Benjamini Y, Hochberg Y. 1995. Controlling the false discovery rate: a practical and powerful approach to
+                                        multiple testing. Journal of the Royal Statistical Society 57: 289–300. DOI: https://​doi.​org/​10.​1111/​j.​2517-​6161.​
+                                        1995.​tb02031.x
+                                      Börgers C, Epstein S, Kopell NJ. 2005. Background gamma rhythmicity and attention in cortical local circuits: A
+                                        computational study. PNAS 102: 7002–7007. DOI: https://​doi.​org/​10.​1073/​pnas.​0502366102, PMID: 15870189
+                                      Brainard DH. 1997. The Psychophysics Toolbox. Spatial Vision 10: 156856897X00357. DOI: https://​doi.​org/​10.​
+                                        1163/​156856897X00357, PMID: 9176952
+                                      Breska A, Deouell LY. 2017. Neural mechanisms of rhythm-­based temporal prediction: Delta phase-­locking
+                                        reflects temporal predictability but not rhythmic entrainment. PLOS Biology 15: e2001665. DOI: https://​doi.​
+                                        org/​10.​1371/​journal.​pbio.​2001665, PMID: 28187128
+                                      Brown JH, Gupta VK, Li BL, Milne BT, Restrepo C, West GB. 2002. The fractal nature of nature: power laws,
+                                        ecological complexity and biodiversity. Philosophical Transactions of the Royal Society of London. Series B,
+                                        Biological Sciences 357: 619–626. DOI: https://​doi.​org/​10.​1098/​rstb.​2001.​0993, PMID: 12079523
+                                      Buzsáki G, Anastassiou CA, Koch C. 2012. The origin of extracellular fields and currents--EEG, ECoG, LFP and
+                                        spikes. Nature Reviews. Neuroscience 13: 407–420. DOI: https://​doi.​org/​10.​1038/​nrn3241, PMID: 22595786
+                                      Buzsáki G, Logothetis N, Singer W. 2013. Scaling Brain Size, Keeping Timing: Evolutionary Preservation of Brain
+                                        Rhythms. Neuron 80: 751–764. DOI: https://​doi.​org/​10.​1016/​j.​neuron.​2013.​10.​002, PMID: 24183025
+                                      Chini M, Pfeffer T, Hanganu-­Opatz IL. 2021. Developmental increase of inhibition drives decorrelation of neural
+                                        activity. Neuroscience 1: 1299. DOI: https://​doi.​org/​10.​1101/​2021.​07.​06.​451299
+                                      Coensel BD, Botteldooren D, Muer TD. 2003. 1/f Noise in Rural and Urban Soundscapes. ACTA ACUSTICA
+                                        UNITED WITH ACUSTICA 89: 10.
+                                      Cohen MR, Maunsell JHR. 2011. Using Neuronal Populations to Study the Mechanisms Underlying Spatial and
+                                        Feature Attention. Neuron 70: 1192–1204. DOI: https://​doi.​org/​10.​1016/​j.​neuron.​2011.​04.​029, PMID:
+                                        21689604
+                                      Colombo MA, Napolitani M, Boly M, Gosseries O, Casarotto S, Rosanova M, Brichant JF, Boveroux P, Rex S,
+                                        Laureys S, Massimini M, Chieregato A, Sarasso S. 2019. The spectral exponent of the resting EEG indexes the
+                                        presence of consciousness during unresponsiveness induced by propofol, xenon, and ketamine. NeuroImage
+                                        189: 631–644. DOI: https://​doi.​org/​10.​1016/​j.​neuroimage.​2019.​01.​024, PMID: 30639334
+                                      Concas A, Santoro G, Serra M, Sanna E, Biggio G. 1991. Neurochemical action of the general anaesthetic
+                                        propofol on the chloride ion channel coupled with GABAA receptors. Brain Research 542: 225–232. DOI:
+                                        https://​doi.​org/​10.​1016/​0006-​8993(​91)​91571-​h, PMID: 1851453
+                                      Cooper NR, Croft RJ, Dominey SJJ, Burgess AP, Gruzelier JH. 2003. Paradox lost? Exploring the role of alpha
+                                        oscillations during externally vs. internally directed attention and the implications for idling and inhibition
+                                        hypotheses. Ternational Journal of Psychophysiology 47: 65–74. DOI: https://​doi.​org/​10.​1016/​s0167-​8760(​02)​
+                                        00107-​1, PMID: 12543447
+                                      Crosse MJ, Di Liberto GM, Bednar A, Lalor EC. 2016. The Multivariate Temporal Response Function (mTRF)
+                                        Toolbox: A MATLAB Toolbox for Relating Neural Signals to Continuous Stimuli. Frontiers in Human
+                                        Neuroscience 10: 604. DOI: https://​doi.​org/​10.​3389/​fnhum.​2016.​00604, PMID: 27965557
+                                      Cummings DM, André VM, Uzgil BO, Gee SM, Fisher YE, Cepeda C, Levine MS. 2009. Alterations in cortical
+                                        excitation and inhibition in genetic mouse models of Huntington’s disease. The Journal of Neuroscience 29:
+                                        10371–10386. DOI: https://​doi.​org/​10.​1523/​JNEUROSCI.​1592-​09.​2009, PMID: 19692612
+                                      Dani VS, Chang Q, Maffei A, Turrigiano GG, Jaenisch R, Nelson SB. 2005. Reduced cortical activity due to a shift
+                                        in the balance between excitation and inhibition in a mouse model of Rett Syndrome. PNAS 102: e506071102.
+                                        DOI: https://​doi.​org/​10.​1073/​pnas.​0506071102, PMID: 16116096
+                                      Dave S, Brothers TA, Swaab TY. 2018. 1/f neural noise and electrophysiological indices of contextual prediction
+                                        in aging. Brain Research 1691: 34–43. DOI: https://​doi.​org/​10.​1016/​j.​brainres.​2018.​04.​007, PMID: 29679544
+                                      Deane KE, Brunk MGK, Curran AW, Zempeltzi MM, Ma J, Lin X, Abela F, Aksit S, Deliano M, Ohl FW,
+                                        Happel MFK. 2020. Ketamine anaesthesia induces gain enhancement via recurrent excitation in granular input
+                                        layers of the auditory cortex. The Journal of Physiology 598: 2741–2755. DOI: https://​doi.​org/​10.​1113/​
+                                        JP279705, PMID: 32329905
+
+
+
+Waschke et al. eLife 2021;0:e70068. DOI: https://​doi.​org/​10.​7554/​eLife.​70068                                                                     22 of 25
+           Research article﻿﻿﻿﻿﻿                                                                                                              Neuroscience
+
+                                      Delorme A, Makeig S. 2004. EEGLAB: an open source toolbox for analysis of single-­trial EEG dynamics including
+                                        independent component analysis. Journal of Neuroscience Methods 134: 9–21. DOI: https://​doi.​org/​10.​1016/​j.​
+                                        jneumeth.​2003.​10.​009, PMID: 15102499
+                                      Donoghue T, Haller M, Peterson EJ, Varma P, Sebastian P, Gao R, Noto T, Lara AH, Wallis JD, Knight RT,
+                                        Shestyuk A, Voytek B. 2020. Parameterizing neural power spectra into periodic and aperiodic components.
+                                        Nature Neuroscience 23: 1655–1665. DOI: https://​doi.​org/​10.​1038/​s41593-​020-​00744-​x, PMID: 33230329
+                                      Ferguson KA, Cardin JA. 2020. Mechanisms underlying gain modulation in the cortex. Nature Reviews.
+                                        Neuroscience 21: 80–92. DOI: https://​doi.​org/​10.​1038/​s41583-​019-​0253-​y, PMID: 31911627
+                                      Fiedler L, Wöstmann M, Herbst SK, Obleser J. 2019. Late cortical tracking of ignored speech facilitates neural
+                                        selectivity in acoustically challenging conditions. NeuroImage 186: 33–42. DOI: https://​doi.​org/​10.​1016/​j.​
+                                        neuroimage.​2018.​10.​057, PMID: 30367953
+                                      Franks NP. 2008. General anaesthesia: from molecular targets to neuronal pathways of sleep and arousal.
+                                        Nature Reviews. Neuroscience 9: 370–386. DOI: https://​doi.​org/​10.​1038/​nrn2372, PMID: 18425091
+                                      Gao R, Peterson EJ, Voytek B. 2017. Inferring synaptic excitation/inhibition balance from field potentials.
+                                        NeuroImage 158: 70–78. DOI: https://​doi.​org/​10.​1016/​j.​neuroimage.​2017.​06.​078, PMID: 28676297
+                                      Garcia-­Lazaro JA, Ahmed B, Schnupp JWH. 2006. Tuning to natural stimulus dynamics in primary auditory
+                                        cortex. Current Biology 16: 264–271. DOI: https://​doi.​org/​10.​1016/​j.​cub.​2005.​12.​013, PMID: 16461279
+                                      Garcia-­Lazaro JA, Ahmed B, Schnupp JWH. 2011. Emergence of tuning to natural stimulus statistics along the
+                                        central auditory pathway. PLOS ONE 6: e22584. DOI: https://​doi.​org/​10.​1371/​journal.​pone.​0022584, PMID:
+                                        21850231
+                                      Ghazanfar AA, Schroeder CE. 2006. Is neocortex essentially multisensory? Trends in Cognitive Sciences 10:
+                                        278–285. DOI: https://​doi.​org/​10.​1016/​j.​tics.​2006.​04.​008, PMID: 16713325
+                                      Groppe DM, Urbach TP, Kutas M. 2011. Mass univariate analysis of event-­related brain potentials/fields I: a
+                                        critical tutorial review. Psychophysiology 48: 1711–1725. DOI: https://​doi.​org/​10.​1111/​j.​1469-​8986.​2011.​
+                                        01273.​x, PMID: 21895683
+                                      Hagler DJ, Halgren E, Martinez A, Huang M, Hillyard SA, Dale AM. 2009. Source estimates for MEG/EEG visual
+                                        evoked responses constrained by multiple, retinotopically-­mapped stimulus locations. Human Brain Mapping
+                                        30: 20597. DOI: https://​doi.​org/​10.​1002/​hbm.​20597, PMID: 18570197
+                                      Harris KD, Thiele A. 2011. Cortical state and attention. Nature Reviews. Neuroscience 12: 509–523. DOI: https://​
+                                        doi.​org/​10.​1038/​nrn3084, PMID: 21829219
+                                      Henry MJ, Herrmann B, Obleser J. 2014. Entrained neural oscillations in multiple frequency bands comodulate
+                                        behavior. PNAS 111: 14935–14940. DOI: https://​doi.​org/​10.​1073/​pnas.​1408741111, PMID: 25267634
+                                      Hermes D, Miller KJ, Wandell BA, Winawer J. 2015. Stimulus dependence of gamma oscillations in human visual
+                                        cortex. Cerebral Cortex 25: 2951–2959. DOI: https://​doi.​org/​10.​1093/​cercor/​bhu091, PMID: 24855114
+                                      Holm S. 1979. A Simple Sequentially Rejective Multiple Test Procedure. Scandinavian Journal of Statistics 6:
+                                        65–70. DOI: https://​doi.​org/​10.​2307/​4615733
+                                      Huotilainen M, Winkler I, Alho K, Escera C, Virtanen J, Ilmoniemi RJ, Jääskeläinen IP, Pekkonen E, Näätänen R.
+                                        1998. Combined mapping of human auditory EEG and MEG responses. Electroencephalography and Clinical
+                                        Neurophysiology/Evoked Potentials Section 108: 370–379. DOI: https://​doi.​org/​10.​1016/​S0168-​5597(​98)​
+                                        00017-3
+                                      Iemi L, Busch NA, Laudini A, Haegens S, Samaha J, Villringer A, Nikulin VV. 2019. Multiple mechanisms link
+                                        prestimulus neural oscillations to sensory responses. eLife 8: e43620. DOI: https://​doi.​org/​10.​7554/​eLife.​43620,
+                                        PMID: 31188126
+                                      Jensen O, Mazaheri A. 2010. Shaping Functional Architecture by Oscillatory Alpha Activity: Gating by Inhibition.
+                                        Frontiers in Human Neuroscience 4: 1–8. DOI: https://​doi.​org/​10.​3389/​fnhum.​2010.​00186, PMID: 21119777
+                                      Kanashiro T, Ocker GK, Cohen MR, Doiron B. 2017. Attentional modulation of neuronal variability in circuit
+                                        models of cortex. eLife 6: e23978. DOI: https://​doi.​org/​10.​7554/​eLife.​23978, PMID: 28590902
+                                      Keshner MS. 1982. 1/f noise. Proceedings of the IEEE 70: 212–218. DOI: https://​doi.​org/​10.​1109/​PROC.​1982.​
+                                        12282
+                                      Klimesch W, Sauseng P, Hanslmayr S. 2007. EEG alpha oscillations: the inhibition-­timing hypothesis. Brain
+                                        Research Reviews 53: 63–88. DOI: https://​doi.​org/​10.​1016/​j.​brainresrev.​2006.​06.​003, PMID: 16887192
+                                      Kosciessa JQ, Lindenberger U, Garrett DD. 2021. Thalamocortical excitability modulation guides human
+                                        perception under uncertainty. Nature Communications 12: 2430. DOI: https://​doi.​org/​10.​1038/​s41467-​021-​
+                                        22511-​7, PMID: 33893294
+                                      Krishnan A, Williams LJ, McIntosh AR, Abdi H. 2011. Partial Least Squares (PLS) methods for neuroimaging: A
+                                        tutorial and review. NeuroImage 56: 455–475. DOI: https://​doi.​org/​10.​1016/​j.​neuroimage.​2010.​07.​034, PMID:
+                                        20656037
+                                      Lakatos P, Karmos G, Mehta AD, Ulbert I, Schroeder CE. 2008. Entrainment of neuronal oscillations as a
+                                        mechanism of attentional selection. Science 320: 110–113. DOI: https://​doi.​org/​10.​1126/​science.​1154735,
+                                        PMID: 18388295
+                                      Lakatos P, Schroeder CE, Leitman DI, Javitt DC. 2013. Predictive Suppression of Cortical Excitability and Its
+                                        Deficit in Schizophrenia. The Journal of Neuroscience 33: 11692–11702. DOI: https://​doi.​org/​10.​1523/​
+                                        JNEUROSCI.​0010-​13.​2013, PMID: 23843536
+                                      Lalor EC, Power AJ, Reilly RB, Foxe JJ. 2009. Resolving Precise Temporal Processing Properties of the Auditory
+                                        System Using Continuous Stimuli. Journal of Neurophysiology 102: 349–359. DOI: https://​doi.​org/​10.​1152/​jn.​
+                                        90896.​2008, PMID: 19439675
+
+
+
+Waschke et al. eLife 2021;0:e70068. DOI: https://​doi.​org/​10.​7554/​eLife.​70068                                                                 23 of 25
+           Research article﻿﻿﻿﻿﻿                                                                                                            Neuroscience
+
+                                      Lalor EC, Foxe JJ. 2010. Neural responses to uninterrupted natural speech can be extracted with precise
+                                        temporal resolution. The European Journal of Neuroscience 31: 189–193. DOI: https://​doi.​org/​10.​1111/​j.​
+                                        1460-​9568.​2009.​07055.​x, PMID: 20092565
+                                      Lendner JD, Helfrich RF, Mander BA, Romundstad L, Lin JJ, Walker MP, Larsson PG, Knight RT. 2020. An
+                                        electrophysiological marker of arousal level in humans. eLife 9: e55092. DOI: https://​doi.​org/​10.​7554/​eLife.​
+                                        55092, PMID: 32720644
+                                      Lisman J. 2012. Excitation, inhibition, local oscillations, or large-­scale loops: what causes the symptoms of
+                                        schizophrenia? Current Opinion in Neurobiology 22: 537–544. DOI: https://​doi.​org/​10.​1016/​j.​conb.​2011.​10.​
+                                        018, PMID: 22079494
+                                      Luebke JI, Chang YM, Moore TL, Rosene DL. 2004. Normal aging results in decreased synaptic excitation and
+                                        increased synaptic inhibition of layer 2/3 pyramidal cells in the monkey prefrontal cortex. Neuroscience 125:
+                                        277–288. DOI: https://​doi.​org/​10.​1016/​j.​neuroscience.​2004.​01.​035, PMID: 15051166
+                                      Mandelbrot BB, Wheeler JA. 1983. The Fractal Geometry of Nature. American Journal of Physics 51: 286–287.
+                                        DOI: https://​doi.​org/​10.​1119/​1.​13295
+                                      Maris E, Oostenveld R. 2007. Nonparametric statistical testing of EEG- and MEG-­data. Journal of Neuroscience
+                                        Methods 164: 177–190. DOI: https://​doi.​org/​10.​1016/​j.​jneumeth.​2007.​03.​024, PMID: 17517438
+                                      McIntosh AR, Bookstein FL, Haxby JV, Grady CL. 1996. Spatial Pattern Analysis of Functional Brain Images Using
+                                        Partial Least Squares. NeuroImage 3: 143–157. DOI: https://​doi.​org/​10.​1006/​nimg.​1996.​0016, PMID: 9345485
+                                      Medel V, Irani M, Ossandón T, Boncompte G. 2020. Complexity and 1/f slope jointly reflect cortical states across
+                                        different E/I balances. bioRxiv. DOI: https://​doi.​org/​10.​1101/​2020.​09.​15.​298497
+                                      Miller KJ, Sorensen LB, Ojemann JG, den Nijs M. 2009. Power-­law scaling in the brain surface electric potential.
+                                        PLOS Computational Biology 5: e1000609. DOI: https://​doi.​org/​10.​1371/​journal.​pcbi.​1000609, PMID:
+                                        20019800
+                                      Miller OH, Moran JT, Hall BJ. 2016. Two cellular hypotheses explaining the initiation of ketamine’s
+                                        antidepressant actions: Direct inhibition and disinhibition. Neuropharmacology 100: 17–26. DOI: https://​doi.​
+                                        org/​10.​1016/​j.​neuropharm.​2015.​07.​028, PMID: 26211972
+                                      Ni AM, Ruff DA, Alberts JJ, Symmonds J, Cohen MR. 2018. Learning and attention reveal a general relationship
+                                        between population activity and behavior. Science 359: 463–465. DOI: https://​doi.​org/​10.​1126/​science.​
+                                        aao0284, PMID: 29371470
+                                      Norcia AM, Appelbaum LG, Ales JM, Cottereau BR, Rossion B. 2015. The steady-­state visual evoked potential in
+                                        vision research: A review. Journal of Vision 15: 4. DOI: https://​doi.​org/​10.​1167/​15.​6.4
+                                      Nozaki D, Mar DJ, Grigg P, Collins JJ. 1999. Effects of Colored Noise on Stochastic Resonance in Sensory
+                                        Neurons. Physical review letters 82: 2402–2405. DOI: https://​doi.​org/​10.​1103/​PhysRevLett.​82.​2402
+                                      Obleser J, Kayser C. 2019. Neural Entrainment and Attentional Selection in the Listening Brain. Trends in
+                                        Cognitive Sciences 23: 913–926. DOI: https://​doi.​org/​10.​1016/​j.​tics.​2019.​08.​004, PMID: 31606386
+                                      Oostenveld R, Fries P, Maris E, Schoffelen JM. 2011. FieldTrip: Open source software for advanced analysis of
+                                        MEG, EEG, and invasive electrophysiological data. Computational Intelligence and Neuroscience 2011:
+                                        156869. DOI: https://​doi.​org/​10.​1155/​2011/​156869, PMID: 21253357
+                                      Pettine WW, Louie K, Murray JD, Wang XJ. 2021. Excitatory-­inhibitory tone shapes decision strategies in a
+                                        hierarchical neural network model of multi-­attribute choice. PLOS Computational Biology 17: e1008791. DOI:
+                                        https://​doi.​org/​10.​1371/​journal.​pcbi.​1008791, PMID: 33705386
+                                      Pfurtscheller G, Stancák A, Neuper C. 1996. Event-­related synchronization (ERS) in the alpha band--an
+                                        electrophysiological correlate of cortical idling: a review. Ternational Journal of Psychophysiology 24: 39–46.
+                                        DOI: https://​doi.​org/​10.​1016/​s0167-​8760(​96)​00066-​9, PMID: 8978434
+                                      Piastra MC, Nüßing A, Vorwerk J, Clerc M, Engwer C, Wolters CH. 2020. A comprehensive study on
+                                        electroencephalography and magnetoencephalography sensitivity to cortical and subcortical sources. Human
+                                        Brain Mapping 42: 978–992. DOI: https://​doi.​org/​10.​1002/​hbm.​25272
+                                      Podvalny E, Noy N, Harel M, Bickel S, Chechik G, Schroeder CE, Mehta AD, Tsodyks M, Malach R. 2015. A
+                                        unifying principle underlying the extracellular field potential spectral responses in the human cortex. Journal of
+                                        Neurophysiology 114: 505–519. DOI: https://​doi.​org/​10.​1152/​jn.​00943.​2014, PMID: 25855698
+                                      Purdon PL, Pierce ET, Mukamel EA, Prerau MJ, Walsh JL, Wong KFK, Salazar-­Gomez AF, Harrell PG,
+                                        Sampson AL, Cimenser A, Ching S, Kopell NJ, Tavares-­Stoeckel C, Habeeb K, Merhar R, Brown EN. 2013.
+                                        Electroencephalogram signatures of loss and recovery of consciousness from propofol. PNAS 110: E1142–
+                                        E1151. DOI: https://​doi.​org/​10.​1073/​pnas.​1221180110
+                                      Qu G, Fan B, Fu X, Yu Y. 2019. The Impact of Frequency Scale on the Response Sensitivity and Reliability of
+                                        Cortical Neurons to 1/fβ Input Signals. Frontiers in Cellular Neuroscience 13: 311. DOI: https://​doi.​org/​10.​
+                                        3389/​fncel.​2019.​00311, PMID: 31354432
+                                      Saalmann YB, Kastner S. 2011. Cognitive and Perceptual Functions of the Visual Thalamus. Neuron 71: 209–223.
+                                        DOI: https://​doi.​org/​10.​1016/​j.​neuron.​2011.​06.​027, PMID: 21791281
+                                      Sarasso S, Boly M, Napolitani M, Gosseries O, Charland-­Verville V, Casarotto S, Rosanova M, Casali AG,
+                                        Brichant JF, Boveroux P, Rex S, Tononi G, Laureys S, Massimini M. 2015. Consciousness and complexity during
+                                        unresponsiveness induced by propofol, xenon, and ketamine. Current Biology 25: 3099–3105. DOI: https://​doi.​
+                                        org/​10.​1016/​j.​cub.​2015.​10.​014, PMID: 26752078
+                                      Senkowski D, Saint-­Amour D, Kelly SP, Foxe JJ. 2007. Multisensory processing of naturalistic objects in motion:
+                                        A high-­density electrical mapping and source estimation study. NeuroImage 36: 877–888. DOI: https://​doi.​org/​
+                                        10.​1016/​j.​neuroimage.​2007.​01.​053, PMID: 17481922
+
+
+
+Waschke et al. eLife 2021;0:e70068. DOI: https://​doi.​org/​10.​7554/​eLife.​70068                                                              24 of 25
+           Research article﻿﻿﻿﻿﻿                                                                                                           Neuroscience
+
+                                      Sheehan TC, Sreekumar V, Inati SK, Zaghloul KA. 2018. Signal Complexity of Human Intracranial EEG Tracks
+                                        Successful Associative-­Memory Formation across Individuals. The Journal of Neuroscience 38: 1744–1755.
+                                        DOI: https://​doi.​org/​10.​1523/​JNEUROSCI.​2389-​17.​2017, PMID: 29330327
+                                      Sherman SM. 2001. Tonic and burst firing: dual modes of thalamocortical relay. Trends in Neurosciences 24:
+                                        122–126. DOI: https://​doi.​org/​10.​1016/​S0166-​2236(​00)​01714-​8, PMID: 11164943
+                                      Spaak E, de Lange FP, Jensen O. 2014. Local entrainment of α oscillations by visual stimuli causes cyclic
+                                        modulation of perception. The Journal of Neuroscience 34: 3536–3544. DOI: https://​doi.​org/​10.​1523/​
+                                        JNEUROSCI.​4385-​13.​2014, PMID: 24599454
+                                      Spitzer B, Blankenburg F. 2012. Supramodal Parametric Working Memory Processing in Humans. The Journal of
+                                        Neuroscience 32: 3287–3295. DOI: https://​doi.​org/​10.​1523/​JNEUROSCI.​5280-​11.​2012, PMID: 22399750
+                                      Stropahl M, Bauer AKR, Debener S, Bleichner MG. 2018. Source-­Modeling Auditory Processes of EEG Data
+                                        Using EEGLAB and Brainstorm. Frontiers in Neuroscience 12: 309. DOI: https://​doi.​org/​10.​3389/​fnins.​2018.​
+                                        00309, PMID: 29867321
+                                      Taub AH, Katz Y, Lampl I. 2013. Cortical Balance of Excitation and Inhibition Is Regulated by the Rate of Synaptic
+                                        Activity. The Journal of Neuroscience 33: 14359–14368. DOI: https://​doi.​org/​10.​1523/​JNEUROSCI.​1748-​13.​
+                                        2013, PMID: 24005289
+                                      Teng X, Tian X, Doelling K, Poeppel D. 2018. Theta band oscillations reflect more than entrainment: behavioral
+                                        and neural evidence demonstrates an active chunking process. European Journal of Neuroscience 48:
+                                        2770–2782. DOI: https://​doi.​org/​10.​1111/​ejn.​13742
+                                      Tune S, Wöstmann M, Obleser J. 2018. Probing the limits of alpha power lateralisation as a neural marker of
+                                        selective attention in middle-­aged and older listeners. The European Journal of Neuroscience 48: 2537–2550.
+                                        DOI: https://​doi.​org/​10.​1111/​ejn.​13862, PMID: 29430736
+                                      Vialatte FB, Maurice M, Dauwels J, Cichocki A. 2010. Steady-­state visually evoked potentials: Focus on essential
+                                        paradigms and future perspectives. Progress in Neurobiology 90: 418–438. DOI: https://​doi.​org/​10.​1016/​j.​
+                                        pneurobio.​2009.​11.​005, PMID: 19963032
+                                      Voytek B, Kramer MA, Case J, Lepage KQ, Tempesta ZR, Knight RT, Gazzaley A. 2015. Age-­Related Changes in
+                                        1/f Neural Electrophysiological Noise. The Journal of Neuroscience 35: 13257–13265. DOI: https://​doi.​org/​10.​
+                                        1523/​JNEUROSCI.​2332-​14.​2015, PMID: 26400953
+                                      Waschke L, Wöstmann M, Obleser J. 2017. States and traits of neural irregularity in the age-­varying human brain.
+                                        Scientific Reports 7: 17381. DOI: https://​doi.​org/​10.​1038/​s41598-​017-​17766-​4, PMID: 29234128
+                                      Waschke L, Tune S, Obleser J. 2019. Local cortical desynchronization and pupil-­linked arousal differentially shape
+                                        brain states for optimal sensory performance. eLife 8: e51501. DOI: https://​doi.​org/​10.​7554/​eLife.​51501,
+                                        PMID: 31820732
+                                      Wehr MS, Zador AM. 2003. Balanced inhibition underlies tuning and sharpens spike timing in auditory cortex.
+                                        Nature 426: 442–446. DOI: https://​doi.​org/​10.​1038/​nature02116, PMID: 14647382
+                                      Welch P. 1967. The use of fast Fourier transform for the estimation of power spectra: A method based on time
+                                        averaging over short, modified periodograms. IEEE Transactions on Audio and Electroacoustics 15: 70–73.
+                                        DOI: https://​doi.​org/​10.​1109/​TAU.​1967.​1161901
+                                      Wörgötter F, Suder K, Zhao Y, Kerscher N, Eysel UT, Funke K. 1998. State-­dependent receptive-­field
+                                        restructuring in the visual cortex. Nature 396: 165–168. DOI: https://​doi.​org/​10.​1038/​24157, PMID: 9823895
+                                      Wöstmann M, Fiedler L, Obleser J. 2016. Tracking the signal, cracking the code: speech and speech
+                                        comprehension in non-­invasive human electrophysiology. Language, Cognition and Neuroscience 32: 855–869.
+                                        DOI: https://​doi.​org/​10.​1080/​23273798.​2016.​1262051
+                                      Yerkes RM, Dodson JD. 1908. The relation of strength of stimulus to rapidity of habit-­formation. Journal of
+                                        Comparative Neurology and Psychology 18: 459–482. DOI: https://​doi.​org/​10.​1002/​cne.​920180503
+                                      Yu Y, Romero R, Lee TS. 2005. Preference of sensory neural coding for 1/f signals. Physical Review Letters 94:
+                                        108103. DOI: https://​doi.​org/​10.​1103/​PhysRevLett.​94.​108103, PMID: 15783530
+                                      Zagha E, McCormick DA. 2014. Neural control of brain state. Current Opinion in Neurobiology 29: 178–186.
+                                        DOI: https://​doi.​org/​10.​1016/​j.​conb.​2014.​09.​010, PMID: 25310628
+                                      Zekveld AA, Kramer SE, Festen JM. 2010. Pupil Response as an Indication of Effortful Listening: The Influence of
+                                        Sentence Intelligibility. Ear and Hearing 31: 480–490. DOI: https://​doi.​org/​10.​1097/​AUD.​0b013e3181d4f251,
+                                        PMID: 20588118
+
+
+
+
+Waschke et al. eLife 2021;0:e70068. DOI: https://​doi.​org/​10.​7554/​eLife.​70068                                                             25 of 25
+

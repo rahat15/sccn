@@ -1,0 +1,2 @@
+Subject,ChannelsUsedForICAAndCSD,TrialsParsed,TrialsRejectedEarlyTarget,TrialsRejectedBadEpoch,TrialsUsed,AuditoryTrialsUsed,VisualTrialsUsed,ICARemovedLabels,ICAComponentsComputed,ICAComponentsRemoved,ExclusionReason,MeanFitR2
+sub-3,32,432,0,432,0,0,0,,,,Excluded from final MATLAB strict run because strict Python QC found no surviving epochs and the MATLAB full run stalled in ICA for this unusable subject.,

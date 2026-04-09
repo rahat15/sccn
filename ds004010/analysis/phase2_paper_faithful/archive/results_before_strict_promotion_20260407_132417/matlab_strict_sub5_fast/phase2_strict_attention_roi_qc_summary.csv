@@ -1,0 +1,2 @@
+Subject,ChannelsUsedForICAAndCSD,TrialsParsed,TrialsRejectedEarlyTarget,TrialsRejectedBadEpoch,TrialsUsed,AuditoryTrialsUsed,VisualTrialsUsed,ICARemovedLabels,ICAComponentsComputed,ICAComponentsRemoved,ExclusionReason,MeanFitR2
+sub-5,32,432,0,208,224,127,97,Line Noise,10,1,,0.161563878319865

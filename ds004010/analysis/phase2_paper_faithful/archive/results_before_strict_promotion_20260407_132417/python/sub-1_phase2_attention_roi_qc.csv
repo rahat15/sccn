@@ -1,0 +1,2 @@
+Subject,TrialsParsed,TrialsUsed,TargetTrials,NoTargetTrials,MeanWindowLengthSeconds,MeanCentralFitR2,MeanOccipitalFitR2,StimulusCovariatesAvailable
+sub-1,432,432,412,20,1.8827523148148146,0.5599233107504501,0.6999219148544549,False

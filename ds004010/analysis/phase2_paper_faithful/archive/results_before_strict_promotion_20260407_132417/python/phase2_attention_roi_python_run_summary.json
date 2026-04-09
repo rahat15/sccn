@@ -1,0 +1,16 @@
+{
+  "implementation": "pure_python_phase2",
+  "dataset_dir": "C:\\Users\\rahat\\OneDrive\\Desktop\\sccn\\ds004010\\data",
+  "subjects_requested": [
+    "sub-1",
+    "sub-3",
+    "sub-5"
+  ],
+  "stimulus_covariates_available": false,
+  "note": "The shared BIDS export does not include trial-level auditory and visual stimulus exponent metadata, so this Phase 2 run falls back to alpha plus trial number while preserving explicit hooks and QC for those covariates.",
+  "subject_results_csv": "C:\\Users\\rahat\\OneDrive\\Desktop\\sccn\\ds004010\\analysis\\phase2_paper_faithful\\results\\python\\phase2_attention_roi_subject_results.csv",
+  "group_summary_csv": "C:\\Users\\rahat\\OneDrive\\Desktop\\sccn\\ds004010\\analysis\\phase2_paper_faithful\\results\\python\\phase2_attention_roi_group_summary.csv",
+  "qc_summary_csv": "C:\\Users\\rahat\\OneDrive\\Desktop\\sccn\\ds004010\\analysis\\phase2_paper_faithful\\results\\python\\phase2_attention_roi_qc_summary.csv",
+  "pilot_anova_csv": "C:\\Users\\rahat\\OneDrive\\Desktop\\sccn\\ds004010\\analysis\\phase2_paper_faithful\\results\\python\\phase2_attention_roi_pilot_anova.csv",
+  "group_plot_png": "C:\\Users\\rahat\\OneDrive\\Desktop\\sccn\\ds004010\\analysis\\phase2_paper_faithful\\results\\python\\phase2_attention_roi_group_plot.png"
+}

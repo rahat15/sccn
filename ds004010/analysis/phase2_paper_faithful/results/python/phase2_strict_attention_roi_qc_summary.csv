@@ -1,0 +1,4 @@
+Subject,ChannelsUsedForICAAndCSD,TrialsParsed,TrialsRejectedEarlyTarget,TrialsRejectedBadEpoch,TrialsUsed,AuditoryTrialsUsed,VisualTrialsUsed,MeanFitR2,SubjectIncluded,ExclusionReason,ICAComponentsComputed,ICAComponentsRemoved,ICARemovedLabels
+sub-1,32,432,0,102,330,172,158,0.8078795128155268,True,,20,4,"eye blink,eye blink,muscle artifact,muscle artifact"
+sub-3,32,432,0,432,0,0,0,,False,No epochs survived automated early-target and bad-epoch rejection.,20,6,"line noise,eye blink,line noise,eye blink,muscle artifact,muscle artifact"
+sub-5,32,432,0,87,345,187,158,0.7318148277168741,True,,20,9,"eye blink,eye blink,muscle artifact,muscle artifact,muscle artifact,muscle artifact,muscle artifact,muscle artifact,line noise"
